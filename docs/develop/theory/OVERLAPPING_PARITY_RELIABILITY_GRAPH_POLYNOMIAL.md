@@ -604,3 +604,45 @@ An equivalent exact observability criterion ties graph transport to affine linea
 Independent exact replay: 5,600 deterministic panels (b=1..4,m=0..3), 2,800 independent-edge masks, 241,150 even-increment enumerations and 67,299 exact IE/rank/TV comparisons; 3,945 singleton-or-empty probe cases all TV exactly 0 or 1, 402 fractional-TV cases. Separate 640 raw root/label panels, 404,320 root+increment pairs and 36,000 exact likelihood tests. All pass. Prior actual path supplier: dev merged #47705 at 6dcda1ef4a78c290d71fe06e126b565fba8522f4, source blob e1b84525acfcdb18962844d04e55f9720a0bc135. No unrestricted DAG theorem, complexity-class separation, or world priority claim.
 
 ## 追加锚（本行以下为增补区）
+
+
+## 10. Exact multi-mask observation and minimum-arity threshold
+
+**Status:** written proof, independently checked. Extends the actual branch likelihood of #47729 (protected dev $a90e81ac82bea551d021d9368a0ec7810840d5c4$, source $c54b144b280c1650a1c38109eba501b46b1ecfcc$); new native literal classification checked in Lean 4.35 against the actual supplier. This section considers several retained edge-local flags per edge, not correlated chord probes.
+
+On a single edge, let $I$ have $b\ge3$ coordinates and $A\subsetneq I$ be a nonempty observation cut, with $a=|A|$. The increment $d\in\mathbb F_2^I$ is uniform on the even fibre. Use its zero set $Z=\{i:d_i=0\}$, so $|Z|\equiv b\pmod2$ and the target sign is $\chi_A(d)=(-1)^{a-|Z\cap A|}$. For a family $\mathcal F$ of masks the flag on $F\in\mathcal F$ is one exactly when $F\subseteq Z$. Both success and failure are retained. Denote the resulting flag vector by $z(Z)$. Its contribution to parity-recovery total variation in the root likelihood is
+$$
+T_A(\mathcal F)=\mathbb E|\mathbb E(\chi_A\mid z)|=
+2^{1-b}\sum_{z}\left|\sum_{Z:\ |Z|\equiv b\ (2),\,z(Z)=z} (-1)^{a-|Z\cap A|}\right|.
+$$
+This is the coefficient of the actual root parity discrimination, not the TV of the increment distribution against itself.
+
+### 10.1 Sharp optimum for every minimum mask arity
+
+Fix an integer $r\ge1$ and allow only masks of size at least $r$; no budget on the number of masks. The complete family of size exactly $r$, $\binom I r$, Blackwell-dominates every allowed family: the flag for any larger mask is the AND of the flags of its $r$-subsets, since every point of such a mask belongs to some $r$-subset. If $|Z|\ge r$, the union of the positive $r$-subsets is exactly $Z$, since each point of $Z$ belongs to an $r$-subset of $Z$. If $|Z|<r$, every permitted flag is zero. Thus the sole unavoidable ambiguity of the optimal record is the small-zero-set fibre $\{Z: |Z|<r,\ |Z|\equiv b\pmod2\}$; every other zero set is recovered.
+
+Let $N_e=\sum_{0\le k<r,\ k\equiv b(2)}\sum_{j\equiv a-e(2)}\binom{a}{j}\binom{b-a}{k-j}$, with impossible terms zero. These count the small fibre with target bit $e\in\{0,1\}$. The exact optimum is
+$$
+T_A^{(r)}=1-\frac{2\min(N_0,N_1)}{2^{b-1}}.
+$$
+Equivalently its defect is $(N_0+N_1-|N_0-N_1|)/2^{b-1}$, where the sum is the truncated binomial mass and the difference is a truncated parity-selected Krawtchouk coefficient sum $(-1)^a\sum_{k<r,\ k\equiv b(2)}[x^k](1-x)^a(1+x)^{b-a}$. The proof works directly because every recovered singleton fibre contributes its mass with one sign; the ambiguous class contributes only the absolute difference of its sign masses. Any refinement of a flag vector cannot decrease this absolute-mean score by the triangle inequality. The formula remains valid when $r>b$, in which case no allowed masks exist and the proper cut has score zero. For a nonuniform full-support increment law on the same even fibre the same optimum is $1-2\min(m_0,m_1)$, with the two small-fibre probability masses $m_e$. No individual count or low-noise approximation is assumed.
+
+### 10.2 When nonsingleton masks can recover parity exactly
+
+For $r=2$ and even $b$, a perfect family exists and the exact criterion for ANY allowed family $\mathcal F$ is that every cross pair $\{i,j\}$ with $i\in A,j\notin A$ is present. Necessity: compare $Z=\varnothing$ (all ones) to $Z=\{i,j\}$; both have even cardinality and opposite target signs. A nonsingleton mask distinguishes them only if it is exactly $\{i,j\}$. Sufficiency: when some cross pair has a positive flag, the incident vertices of the positive cross-pair graph recover both sides of the zero set, since it is the complete bipartite graph on $Z\cap A,Z\setminus A$. If no positive cross pair appears, $Z$ lies on one side of the cut; its cardinality is even, so $|Z\cap A|$ is even and the sign is fixed. Therefore the minimum number of distinct masks is exactly $a(b-a)$, attained by that complete crossing family. For a full-support law this perfect-recovery criterion is unchanged.
+
+For odd $b$, every singleton-zero vector has even increment parity, and all their nonsingleton flags are identical. There are $a$ singleton zero sets on one cut side and $b-a$ on the other, with opposite signs. The complete pair family identifies all other feasible zero sets (their cardinality is at least three), so
+$$
+T_A^{(2)}=1-2^{2-b}\min(a,b-a)<1 .
+$$
+For even $b$ with $r\ge3$, the empty zero set and any cross pair are both in the ambiguous class with opposite signs, so perfect recovery is impossible. These are exact structural statements, not sufficient-information rank tests. For example the $b=4,a=1$ cut really requires three nonsingleton flags, each independently only partially informative; together they determine parity.
+
+### 10.3 Independent tree transport and the precise scope
+
+In the actual independent tree model of Section 9, allow a family $\mathcal F_j$ of masks per edge $j$. Replace the old single flag $z_j$ by the vector of all mask flags. The weight $w_j(z_j,d_j)$ is evenLaw times the indicator of the complete local record. The existing finite Fourier factorization applies unchanged to this weight. For each root-parity likelihood, the total variation is exactly $\prod_j T_{A_j}(\mathcal F_j)$ (trivial empty/full cuts contribute one). Consequently with minimum arity $r_j$ on each edge and no shared budget the sharp global optimum equals the product of the independent exact formulas above. For $b$ even, nonsingleton masks with perfect recovery require and attain exactly $\sum_{j:\ A_j\text{ proper nonempty}} |A_j|(b-|A_j|)$ distinct edge-local probes; trivial cuts need none. For odd $b$, if any proper cut is present, perfect recovery is impossible and the optimum is the product of the odd factors. The calculation does not apply to arbitrary chord probes sharing increments, or to an adaptive joint budget.
+
+The new connection is between actual random-embedding branch parity, deterministic zero-set group testing and the cut-wise truncated Krawtchouk polynomials. It provides an exact whole observation family with a sharp minimum-size and all-arity optimum, rather than just the earlier local-mask rank criterion. It does not assert an arbitrary graph/chord solution or a complexity-class separation.
+
+Independent integer replay: 6,176 exhaustive mask families at $b=3,4$, 2,100 random families at $b=3,\ldots,9$, 35 all-pair optimum cases, 129 remove-one necessity tests, and 600 actual two-edge path/star raw-root likelihood panels covering 1,868,800 raw words; plus 238 optimal arity profiles and 2,380 random higher-arity upper-bound controls. All PASS. Separate exact integer replay: 6,176 exhaustive panels, 4,760 random families, 238 arity profiles, 15 perfect cross-pair families and 129 removal witnesses, all PASS. Native scope: exact zero-set flag equivalence, all-arity record classification and simulated larger flags, perfect cross-pair criterion plus actual literal even-cube transport connection; scalar probability optimum and full multiple-edge factorization remain written unless separately formalized. No world-priority claim.
+
+## 追加锚（本行以下为增补区）
