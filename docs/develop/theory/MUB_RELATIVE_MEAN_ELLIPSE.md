@@ -465,7 +465,7 @@ For each of the 16 half-angle sign panels and 8 remaining offset/mean sign panel
 
 For either accepted root h=(-1±i√3)/2, the literal full-mode profiles simplify to
 D1=−(1+h)(s+t d), F1=(1−h)(b−a d).
-Since (1+h)(1−conj(h))=h−conj(h), beta area zero forces Re Q0=0 for Q0=(s+t d)(b−a conj(d)), because Im(h)≠0. Its imaginary part is S(tb+sa), hence 
+Since (1+h)(1−conj(h))=h−conj(h), beta area zero forces Re Q0=0 for Q0=(s+t d)(b−a conj(d)), because Im(h)≠0. Its imaginary part is S(tb+sa), hence
 |s+t d|²·4k = |Q0|²=k(tb+sa)²=k D0²/4.
 Divide k>0: |s+t d|²=D0²/16.
 Also |1+h|²=1, |1−h|²=3. Beta nonconstant amplitude six now demands D0²/16+12k=6, which with D0²=6−12k yields k=1/2 and |s+t d|²=0. Since S≠0, this forces t=s=0, hence m=2 by the two unit offset circles. But m=(1+3k)/2=5/4. Contradiction. This uses beta area and amplitude jointly, so neither accepted phase can satisfy both.
