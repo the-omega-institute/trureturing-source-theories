@@ -1754,4 +1754,73 @@ Its dimension is aN, as independently follows from the full Smith vector. In the
 
 Independent nonauthor mathematical audit PASS: integral CRT and exact graded fiber product, prior homogeneous lower multiplier, C-residue graph intersections, exact below/above/equal grade elementary transfers and boundary q=0, weighted initial regularity and singularity, and graded Hilbert series. Independent full author replay EXIT0 with identical 6/18/66/293/1487/59/96/138/138/36/54/18/72 exact counts. Portable replay available in [experiments PR #4089](https://github.com/the-omega-institute/trureturing-experiments/pull/4089). No actual exceptional WSS prime asserted.
 
+## 30. General recursive class Smith gluing: one possible residue rank and universal unit-transfer bounds
+
+**Repository-first and scope.** Actual protected source-theories dev inspected at 463425df4b68975b68bede6b46d8898c861f3145, WSS_EXCEPTIONAL_CAYLEY_GLOBAL_HISTOGRAM.md blob a70840fd4fb91d4a45e7e74e313059734f75874d contains merged §§17–29. Use actual monogenicity and finite class control §§18–19 and the exact integral cyclotomic fiber product §29. Here prior homogeneity is *not* assumed: the theorem gives a general recursive Smith invariant for every ordinary golden depth and every finite level, including when the common multiplier residue is nonzero. The new exact gluing loss has only one possible residue rank per step and universally transfers at most one exponent unit per entry. No actual WSS-prime existence claim.
+
+### 30.1 Exact cumulative formula without any prior homogeneous assumption
+
+Fix p odd, n≥2, N=p^(n−1), h=N/p, H=N−h. Let R=S_n, L=S_(n−1), O=Z_p[α], α=ζ_N−1, and C=F_p[t]/t^h, with B=L×O. The exact integral fiber product of §29 gives
+ R=ker ℓ ⊂ B, ℓ(x,y)=x mod p−y mod α^h ∈C.
+The lattice index is [B:R]=p^h. Write w=(w_L,w_U) for the actual evaluation of the monic distinguished P in B, and M=v_α(w_U)=H v_p(w_U), the exact actual class increment b_n−b_(n−1) by §18 factorization. Both component multipliers are nonsingular over Q_p by actual finite class control. Let λ=deg P, and W∈C their common residue. Since P mod p=T^λ, W=t^λ in C, so dim_Fp(W C)=h−min(λ,h). Nothing requires W=0 here.
+
+For k≥1 let c_m(k)=log_p|A_m/p^kA_m|. This is exactly the sum of min(k,s) over the padded Smith exponents at level m. Put J=wB+p^k B, and K=wR+p^k R⊂R∩J. Then [B:J]=p^[c_(n−1)(k)+min(M,kH)] by the component ideals. Crucially J need not be contained in R. Its residue image is precisely W C because ℓ(wb)= Wℓ(b), ℓ is onto and ℓ(p^k b)=0. Hence
+  [R:R∩J]=[B:J]/|C/W C|
+          =p^[c_(n−1)(k)+min(M,kH)−min(λ,h)].
+As in §29 the surjection φ:B²→J, (u,v)↦w u+p^k v, gives
+ J/K ≅ C²/(ℓ⊕ℓ)(ker φ).
+Let Γ_L(k)⊂C² be the residue image of the lower kernel equation w_L u+p^k v=0 in L². Let Γ_U(k)⊂C² be the residue image of w_U u+p^k v=0 in O². Both have F_p dimension h. Indeed the lower map L²→L contains p^k L in its image, so its kernel is rank h and is saturated (quotient is the image, a free Z_p-module); reduction modulo p is injective on kernel/p kernel, yielding dimension h. The upper kernel residue is an explicit graph with one free C coordinate, as below. The image of ℓ⊕ℓ on ker φ is the sum of those two submodules, since the signs of the components do not affect subspaces. Put
+ d_k=dim_Fp(Γ_L(k)∩Γ_U(k)).
+The sum has dimension 2h−d_k; hence J/K has dimension d_k over F_p. The induced map ℓ:J/K→W C is onto, with kernel (J∩R)/K. Thus log_p|(J∩R)/K|=d_k−[h−min(λ,h)]. Adding the two exact indices proves the universal formula
+  **c_n(k)=c_(n−1)(k)+min(M,kH)−h+d_k.**
+Equivalently define the gluing loss δ_k=h−d_k:
+  **c_n(k)=c_(n−1)(k)+min(M,kH)−δ_k, 0≤δ_k≤min(λ,h).**
+The upper bound on δ_k follows from J/K surjecting onto W C, and the lower bound from d_k≤h. This formula handles W nonzero, previous nonhomogeneous groups, all positive/zero lower exponents and all actual λ. It specializes to the earlier §27 and §29 residue calculations in their stated scopes.
+
+### 30.2 One finite rank from lower Smith bases and upper unit residue
+
+Let F be the h×h multiplication matrix of w_L on L in its integral T basis; choose Smith bases U F V=diag(p^s_i), U,V∈GL_h(Z_p), with nonnegative padded prior exponents s_i. Identify L/p with C using the T basis. Solving the lower kernel in these coordinates (u=V u', v=U^(-1)v') shows that Γ_L(k) has the following h-column F_p basis in C²:
+   (V_bar e_i,0),                 if s_i>k;
+   (0,−U_bar^(-1)e_i),            if s_i<k;
+   (V_bar e_i,−U_bar^(-1)e_i),     if s_i=k.
+To justify, for a scalar equation p^s u'+p^k v'=0 one coordinate is a free integral parameter and the other is its appropriate p-power times sign; compare s,k. Reduction gives precisely the listed columns, independent as Γ_L has dimension h (or directly by the independence of the relevant V and U^(-1) columns). Here e_i are the standard coordinate vectors, so each listed residue is an element of C of degree <h.
+
+The upper graph uses its DVR valuation:
+- if M≥kH, Γ_U(k)={(x,−r_k x): x∈C}, r_k=(w_U/p^k) mod α^h, truncated t-order min(h,M−kH);
+- if M<kH, Γ_U(k)={(−s_k y,y): y∈C}, s_k=(p^k/w_U) mod α^h, truncated order min(h,kH−M).
+These coefficients are integral in their respective cases and all residues of the free component are attained. Thus taking the quotient C² by Γ_U(k) amounts to the map (u,v)↦v+r_k u in the first case or (u,v)↦u+s_k v in the second. Applying it to the h lower Smith columns yields a single h×h matrix over F_p; its rank is
+  **δ_k=rank_Fp [upper quotient map applied to the lower residue basis].**
+The result is independent of the chosen Smith bases because it is the dimension of the image of the intrinsic Γ_L(k). This gives an explicit finite recursive invariant without computing the full N×N Smith matrix at every k.
+
+### 30.3 Numerical recursion except at one possible residue rank
+
+If M≥kH+h, then r_k=0 in C and the upper graph is the first axis. The intersection with Γ_L consists precisely of columns from s_i>k: any combination of the other columns has nonzero second component unless all corresponding coefficients vanish by independence of U_bar^(-1). Therefore
+  **δ_k=#{i:s_i≤k} if M≥kH+h.**
+Similarly if M≤kH−h, s_k=0 and the upper graph is the second axis, so
+  **δ_k=#{i:s_i≥k} if M≤kH−h.**
+The remaining window |M−kH|<h contains at most one integer k≥1, because H=(p−1)h≥2h and the interval is open at both boundaries. Therefore **the entire recursive Smith vector is determined from prior exponents and M except for at most one finite residue rank**. If that exceptional k equals one, even its value is already fixed by the actual p-rank formula §19:
+ δ_1=#{i:s_i>0}+min(M,H)−min(λ,N).
+Hence a genuine extra residue calculation is needed at most at a single k≥2. Once this rank is given, all current exponents are exact from the cumulative min sums.
+
+For a fixed prior padded vector and M, if two possible residue ranks differ in this unique window k_*, only c_n(k_*) differs. The multiplicity of an exponent s≥1 is 2c_n(s)−c_n(s−1)−c_n(s+1), taking c_n(0)=0. Thus a change δ in the rank at k_*≥2 changes the three multiplicities at k_*−1,k_*,k_*+1 by +δ,−2δ,+δ respectively, and leaves all others unchanged. The ambiguity is local to three adjacent exponents, not an arbitrary late-tower shape. This follows from the exact recursive formula, not an assumed spectral approximation.
+
+### 30.4 Universal integral unit-transfer theorem and an earlier saturated-rank interval
+
+Let x=(x_1≤...≤x_N) be the sorted direct-product padded Smith exponents formed by merging the prior h-vector and the upper balanced H-vector (H−r copies of q, r of q+1 where M=H q+r). Let y=(y_1≤...≤y_N) be the actual current padded Smith exponents. The cumulative formula above gives
+   Σ_i min(y_i,k)≤Σ_i min(x_i,k) for every k≥1,
+   0≤Σ_i[min(x_i,k)−min(y_i,k)]≤min(λ,h).
+The total sums agree because the two lattices R and B have the same rational multiplier determinant (equivalently the exact order increment formula). Hence the actual vector is at least as spread as the direct merge in this exact cumulative-min/majorization sense.
+
+There is also a universal entrywise bound:
+  **|y_i−x_i|≤1 for every i; at most h entries increase, and at most h entries decrease.**
+Proof: since B/R≅C is killed by p and has dimension h over F_p, choose integral bases of B and R so the inclusion is D=diag(p,...,p,1,...,1) with exactly h factors p. Let W_B,W_R be multiplication by w in these bases. The identity W_B D=D W_R holds, and all matrices are nonsingular over Q_p. Smith exponents weakly increase entrywise under multiplication on either side by a nonsingular integral matrix: for right multiplication the resulting image lattice is smaller, yielding a surjection of cokernels and therefore nonincreasing ordered invariant exponents under taking the quotient (compare the successive p-torsion-layer ranks); left multiplication follows by transposition. Let z be the padded Smith vector of W_B D=D W_R. Since D and pD^(-1) are integral, compare W_B D with W_B and pW_B=(W_BD)(pD^(-1)): x_i≤z_i≤x_i+1. Likewise y_i≤z_i≤y_i+1. Determinants give Σ(z_i−x_i)=Σ(z_i−y_i)=h; hence both differences have exactly h unit entries. It follows immediately that the sorted x_i and y_i differ by at most one, with at most h positive and h negative changes and their counts equal. This holds without prior homogeneity and also if λ<h. It quantifies the exact extent of integral gluing beyond rational factorization.
+
+A useful actual interval yields an entirely closed recursion without any rank:
+  **if λ<H, then M=λ and the actual next padded vector is obtained by increasing every positive prior exponent by one and adding λ−min(λ,h) exponents equal to one (remaining zeros).**
+Indeed at α the monic leading term of P has grade λ<H, while all lower coefficients are p-divisible and hence their terms have grade≥H. Thus M=λ. For all k≥2 we have kH−M>H≥h, so the second-axis formula applies and c_n(k)=c_(n−1)(k−1)+λ. At k=1 the same equality with c_(n−1)(0)=0 follows from exact p-rank min(λ,N)=λ. The displayed vector has precisely those cumulative sizes: each nonzero prior exponent contributes min(s,k−1)+1 and the new ones contribute one for all k≥1. This recovers §19's eventual saturated-rank shifts when λ≤h, but additionally settles the first full-rank level when h<λ<H. It is an actual degree condition, not a synthetic example.
+
+**Exact controls.** Portable Node BigInt replay uses six fixed p-power levels, p=3,7,11, n≤4. It independently constructs full lower, upper and product multiplication matrices and p-adic Smith bases with their mod-p row/column transformations, then computes finite graph intersection ranks. 456 finite synthetic profiles/Smith vectors, 2,621 exact recursive cumulative identities and majorization checks, 5,242 graph dimension checks, 456 one-window certificates and bounded unit-transfer vectors, 2,367 numerical axis counts, 254 near-window ranks including 109 first-rank fixed cases, 189 λ<H closed recursions. Among 222 nonhomogeneous lower profiles there were four same-prior-vector/same-upper-M instances with genuinely differing near-window ranks and current vectors, demonstrating why this one residue rank cannot generally be discarded. All PASS. Modular Smith pivot valuations are below the p^30 precision; integral pivot operations and the residual unit correction to an exact diagonalization preserve their mod-p bases. The chosen synthetic multipliers are nonsingular at the levels tested and are not an assertion of actual exceptional primes or unrestricted global tower realizability. Complete proof written, no new native claim.
+
+Independent nonauthor mathematical audit PASS: general fiber-product index cancellation even for nonzero common residue, lower Smith graph orientation, one near-window rank and local multiplicity uncertainty, integral Smith unit-transfer bounds, and exact λ<H earlier full-rank recursion. Independent full exact rerun EXIT0 with identical 6/456/456/2621/5242/456/2367/254/109/2621/456/189/222/4 counts. Portable replay available in [experiments PR #4091](https://github.com/the-omega-institute/trureturing-experiments/pull/4091). No actual exceptional WSS prime asserted.
+
 ## 追加锚（本行以下为增补区）
