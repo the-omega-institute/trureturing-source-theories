@@ -686,3 +686,60 @@ Literature check: the explicit upper jump locations of Viviani's Theorem 5.8 (JT
 Independent mathematical review verified depth descent, Kummer group and Herbrand normalizations; separate exact 301 primes and 540 profiles with 6,060 interval integrations PASS. Native scope is affine and conductor arithmetic only; it does not formalize the local fields or mixed-modulus Galois group.
 
 ## 追加锚（本行以下为增补区）
+
+## 14. Inert golden versus uniformizer false-Tate tower: exact mixed ramification and no conductor cancellation
+
+**New follow-up question.** Section 13 determines the entire primary golden radical filtration over the cyclotomic base. The actual WSS project secondary can live over a false-Tate uniformizer radical (#39202; separate compact-support scalar not evaluated here). Does passing from that cyclotomic base to the actual uniformizer tower erase some primary golden conductors, especially at coincident upper jumps? We compute the exact mixed filtration at every inert prime. No secondary-value or WSS existence claim. This is a genuine continuation of §13 and #46914's tame-injectivity criterion, with Viviani's 2004 rational pure unit and pure uniformizer filtrations as prior literature (DOI 10.5802/jtnb.470; §§5–6). The contribution is the actual golden/false-Tate composition, including the noncancellation despite equal conductors, with exact depth d. Current org search "golden false-Tate primary upper conductor" returned no matching result; #39202 addresses a different secondary grade, not this primary tower.
+
+Fix p odd, p≠5, such that F=Q_p(sqrt(5)) is unramified quadratic (the inert case (5/p)=−1). Continue B_n, d, m=max(0,n−d+1), primary L_n/B_n from §13 and put P_n=B_n(p^(1/p^n)), E_n=P_n L_n. The finite extension E_n/B_n has the exact Galois group C_{p^n}×C_{p^m}: the first coordinate restricts to P_n, the second to L_n. These are actual local radicals of p and phi, not independent placeholders. Here is the proof.
+
+Restriction F×/F×^{p^n}→B_n×/B_n^{p^n} is injective. Indeed if x=z^{p^n} in F for z∈B_n, choose a generator s of Gal(B_n/F), acting as exponent a on the roots of unity, with a−1 invertible modulo p^n (odd p). Then sz/z=ζ∈mu_{p^n}; multiply z by an appropriate root of unity η so that sη/η=ζ^(-1), leaving zη fixed in F and (zη)^{p^n}=x. This is the literal field application of #46914 (GoldenCyclotomicDescent.tame_torsion_correction). In F×/F×^{p^n} the class of p generates the full valuation factor of order p^n, whereas phi generates a unit class of exact order p^m by §13; thus their generated subgroup is the direct product with no relation. Kummer duality over B_n gives the stated product Galois group H. When m=0 no golden radical is active.
+
+### 14.1. Pure uniformizer calibration
+
+First compute P_n/F. The degree of p^(1/p^j) over F is p^j by its Eisenstein polynomial, and it has different/discriminant exponent (j+1)p^j−1, since the derivative is p^j theta_j^(p^j−1) and theta_j is a uniformizer. Its p-th root field cannot be abelian over F by the same p−1 obstruction as §13. Thus its normal closure P_n/F has exact affine group C_{p^n}⋊(Z/p^n)^× and is totally ramified, using the same tame commutator and residue-quotient argument of §13. The affine permutation discriminant equations now read
+  (j+1)p^j−1−(p^j−1)=j p^j=sum_{l=1}^j(p−1)p^{l−1} b_l^(p).
+Consecutive subtraction yields b_j^(p)=j+1/(p−1) for j=1,…,n. This agrees with the depth-one uniformizer case of Viviani §6. All groups over F are this translation profile with the same cyclotomic integer breaks. For P_n/B_n, with quotient-relative upper change psi_{B_n/F}, the cyclic jumps are
+  U_i=2p^i−1 for 1≤i<n,
+  U_n=(p+1)p^{n−1}−1.
+For i<n, b_i lies one fractional step above integer i and below the next integer; the slope of psi on that interval is (p−1)p^i. For i=n, it is beyond the final cyclotomic break so the slope is constant (p−1)p^{n−1}; evaluating at n+1/(p−1) produces the exceptional last formula. Both formulas give U_n=p at n=1. The elementary valuation of the uniformizer is essential; copying the unit profile from §13 would give incorrect jumps.
+
+### 14.2. Exact product filtration, including coincident jumps
+
+Let τ be the nontrivial automorphism of F/Q_p, extended to B_n fixing all cyclotomic roots of unity (possible because F/Q_p is unramified and Q_p(mu_{p^n})/Q_p totally ramified). Since τ(p)=p and τ(phi)=−phi^{-1}, with −1 an odd p^n-th power, the compositum E_n is stable and τ extends to it. Conjugation by any such lift acts on H=C_{p^n}×C_{p^m} as
+  τ*(x,y)=(x,−y).
+Indeed comparing the Kummer action on chosen roots gives the plus sign for the uniformizer and minus sign for the golden unit; cyclotomic roots are fixed by τ. This formula is independent of lift since H is abelian.
+
+Every intrinsic upper ramification group H^u is invariant under τ, by the automorphism invariance of valuation and ramification filtration. For any (x,y)∈H^u its τ mate (x,−y) also belongs. Their sums and differences give (2x,0) and (0,2y), so each projected coordinate separately belongs by multiplication by an integer inverse of two on the finite p-primary group. Hence *each* upper group is exactly the product of its projections. Upper-numbering quotient compatibility identifies these projections with the actual ramification groups of P_n/B_n and L_n/B_n. Therefore
+  Gal(E_n/B_n)^u = Gal(P_n/B_n)^u × Gal(L_n/B_n)^u
+for all real u, including u=0 (both pure inertia groups are full, so E_n/B_n is totally ramified). This is not a generic independent-ramification statement; it uses the actual opposing reflection signs. In particular even when the uniformizer character of exact order p^i and golden character of exact order p^(i+1) have equal conductor, there is no cancellation.
+
+An additive character of the product H is a pair of cyclic characters, and its conductor exponent is the maximum of the pure coordinate conductors; the trivial character has conductor zero. For the uniformizer character of order p^i (i≥1), the conductor is A_i=2p^i (i<n) or A_n=(p+1)p^{n−1}; for the golden character of order p^j (j≥1), it is B_j=2p^{j−1}, from §13. Thus the full conductor-discriminant expression is finite and exact:
+  D(E_n/B_n)=sum_{i=0}^n sum_{j=0}^m N_i M_j max(A_i,B_j),
+where A_0=B_0=0, N_0=M_0=1, N_i=p^i−p^(i−1), M_j=p^j−p^(j−1). This already computes every inertia/upper group and every character conductor without evaluating any golden WSS prime.
+
+### 14.3. Exact primary-golden jump shift over the uniformizer tower
+
+The base P_n has relative inverse Herbrand function psi_{P_n/B_n}. By the product filtration, the golden coordinate H_g=Gal(E_n/P_n) intersects H^u in precisely the prior golden upper filtration over B_n, but its intrinsic upper parameter over P_n is psi_{P_n/B_n}(u) (tower composition and lower intersection). The j-th golden break over B_n is W_j=2p^{j−1}−1 for 1≤j≤m≤n. For j=1 this is 1, before the first uniformizer upper break (which is ≥p). For j≥2 it coincides exactly with U_{j−1}=2p^{j−1}−1; note j−1<n, so it never meets the exceptional last uniformizer break U_n. Integrate the corresponding uniformizer upper indices:
+  psi_{P_n/B_n}(W_j)=1+2(p−1) sum_{i=0}^{j−2} p^{2i}
+                   =1+2(p^{2j−2}−1)/(p+1).
+The empty sum gives one for j=1. For j≥2 this follows by starting at U_1=2p−1 and adding (U_i−U_{i−1})p^{i−1}=2(p−1)p^{2i−2} through i=j−1. Thus the entire cyclic primary golden relative filtration over P_n is computed: its j-th upper jump is the expression above, and a character of exact order p^j has conductor
+  C_j=2(p^{2j−2}+p)/(p+1).
+In particular the first primary golden upper break remains one under uniformizer base change, but higher jumps are no longer the cyclotomic pattern 2p^{j−1}−1. The induced relative discriminant (normalized in P_n) is
+  D(E_n/P_n)=sum_{j=1}^m(p^j−p^{j−1}) C_j
+            = (2/(p+1))*[(p^{3m}−1)/(p²+p+1)+p(p^m−1)].
+Every quotient is exact as a rational identity with integer total; the numerator p^{3m}−1 divisible by p²+p+1 and the original sum exhibits integrality. For m=0 both sides vanish. Since every residue extension is trivial, discriminant transitivity gives D(E_n/B_n)=p^m D(P_n/B_n)+D(E_n/P_n), agreeing with the direct mixed character sum. The ordinary uniformizer discriminant from its conductor list is
+  D(P_n/B_n)=sum_{i=1}^{n−1}(p^i−p^{i−1})2p^i+(p^n−p^{n−1})(p+1)p^{n−1}
+           =2p(p^{2n−2}−1)/(p+1)+(p²−1)p^{2n−2}.
+This secondary expression is not needed to prove the filtration; it gives a closed mixed discriminant.
+
+### 14.4. Split primes: precise limitation and a two-place theorem
+
+At a split prime, there is generally no local quadratic involution fixing the base cyclotomic field in a single completion, so the exact product theorem above is NOT asserted at either individual split place. There is still a precise two-place noncancellation: identify the two completions with Q_p via quadratic conjugation, then the corresponding Kummer characters of a given mixed radical are χ_p+χ_g and χ_p−χ_g on the common absolute group over Q_p(mu_{p^n}). The conductor filtration is the same intrinsic local conductor filtration under the isomorphism. Because 2 is invertible in the finite p-primary coefficient group, the maximum of the two conductor exponents equals exactly max(cond χ_p,cond χ_g). Proof: each sum has conductor at most this maximum; if both were strictly lower, their sum and difference would force both doubled coordinate characters to have strictly lower conductor, impossible. If the coordinate conductors differ, both sum conductors equal the larger one by the same argument at the maximal grade. At a tie, at most one split place may have strict cancellation; this statement deliberately does not compute that individual cancellation. No assertion that the inert exact product of local ramification groups holds at split places follows.
+
+**Meaning and boundary.** This resolves the primary golden radical's ramified hierarchy over the actual false-Tate uniformizer tower at inert primes, and the exact maximal conductor across both split places. It shows structurally how two distinct wild directions can share a jump without canceling, and gives the new base-change jump shift from the full actual d. It does not evaluate the actual secondary compact-support class at a WSS prime, prove unrestricted WSS existence, or claim the classical rank-one radical formulas as new. Written proof; any native affine/reflection and arithmetic controls must be reported separately from local-field formalization.
+
+Exact controls: the separate evidence artifact tests 585 (p,n,m) integral profiles across p=3,5,7,11,13,17,19,23,29, n≤10, 5,940 independent pure and mixed Herbrand/triangular rows, 21,870 character conductor combinations, exact lower-different and transitivity 585/585; enumerates 57 literal subgroups of small odd additive products (27 reflection-stable exact products, 30 unstable nonproducts), matching criterion stable iff product. All PASS; not a valued-field computation. Viviani Theorem 6.5 (p.812 original PDF) directly checked: pure uniformizer upper jumps i+1/(p−1) exactly agree, hence prior classical formula is credited. Native candidate the separate evidence artifact (separate from sealed §13) actual Lean4.35 stdin compiled EXIT0 no warnings, six endpoints std3 (odd_double_recover, reflection_product, paired_sign_noncancellation, uniformizer_row_inverts, mixed_herbrand_closed, mixed_discriminant_closed). Full local-field mixed reflection and ramification theorem remains written-level; independent field-level proof review passed. No changes to §13 sealed source.
+Independent review checked actual Kummer independence, involutive reflection and both relative Herbrand formulas, including 900 exact profiles, 7,280 pure and 8,060 mixed intervals, 3,640 transformed jumps, 2,860 coincident breaks and 45,490 character sums. All PASS; classical pure uniformizer formula explicitly credited, no actual valued-field Lean claim.
+
+## 追加锚（本行以下为增补区）
