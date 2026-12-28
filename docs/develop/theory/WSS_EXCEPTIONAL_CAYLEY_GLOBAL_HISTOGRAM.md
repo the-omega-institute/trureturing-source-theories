@@ -1823,4 +1823,69 @@ Indeed at α the monic leading term of P has grade λ<H, while all lower coeffic
 
 Independent nonauthor mathematical audit PASS: general fiber-product index cancellation even for nonzero common residue, lower Smith graph orientation, one near-window rank and local multiplicity uncertainty, integral Smith unit-transfer bounds, and exact λ<H earlier full-rank recursion. Independent full exact rerun EXIT0 with identical 6/456/456/2621/5242/456/2367/254/109/2621/456/189/222/4 counts. Portable replay available in [experiments PR #4091](https://github.com/the-omega-institute/trureturing-experiments/pull/4091). No actual exceptional WSS prime asserted.
 
+## 31. Norm–transfer duality, exact balanced norm kernels, and the self-dual gluing defect
+
+**Repository-first and scope.** Actual protected source-theories dev inspected at 1a991affc465451bcfee9200c0049ec69ef84ae1, WSS_EXCEPTIONAL_CAYLEY_GLOBAL_HISTOGRAM.md blob 0856a58752b801603ba7bf72cd0abaadf0c8929b contains merged §§17–30. We use actual ψ=χ5ω ordinary class tower/control and global monogenic X≅Λ/(P) from §§18–19; the cyclotomic different from §23, exact integral gluing §§29–30; and elementary group-ring trace pairing/finite module duality. The new result identifies the actual norm kernel and transfer cokernel as the same balanced local-ring group, gives their exact Jordan correction and a compatible perfect linking-form interpretation of integral gluing at every level of the fixed ordinary tame component. No new WSS-prime existence assertion and no new native claim. The pairing is on the actual class groups transported by a fixed chosen monogenic presentation; it is not claimed to be a pre-existing presentation-independent ideal-class intersection pairing.
+
+### 31.1 Exact ordinary norm and transfer kernels
+
+Fix a global cyclic generator of the actual X≅Λ/(P), Λ=Z_p[[T]], where P is the actual monic distinguished characteristic factor. For n≥2 use h=p^(n−2), N=ph=p^(n−1), H=N−h, ω=(1+T)^h−1, Q=Φ_N(1+T), and ω_n=ω Q. Let S_n=Z_p[T]/ω_n and S_(n−1)=Z_p[T]/ω. Monogenicity gives A_n=X/ωQX≅S_n/(P), and A_(n−1)=X/ωX. Norm is the quotient projection. Extension of ideals (transfer) τ:A_(n−1)→A_n is given by multiplication by Q on a lift: the norm quotient is surjective by actual control, and extension of the norm of a lifted class is the sum of its p deck conjugates, precisely Q=Σ_(j=0)^(p−1)(1+T)^(jh). This agrees with the actual no-capitulation injection in §18.
+
+The norm kernel K is ω X/ωQX. Multiplication by ω is injective on X: X is finite free over Z_p and its quotient by ω is finite actual A_(n−1), so the endomorphism is nonsingular over Q_p and thus injective. Therefore multiplication by ω gives an exact isomorphism
+   **K≅X/QX ≅ O/(P(α)), O=Z_p[α], α=ζ_N−1.**
+Likewise the transfer cokernel A_n/τ(A_(n−1))=X/QX is exactly the same module. The upper ring O is the totally ramified cyclotomic DVR of uniformizer α, and M=v_α(P(α))=b_n−b_(n−1) is finite (actual control). As additive groups, each of norm kernel and transfer cokernel has balanced Smith vector of H−r copies q and r copies q+1, M=Hq+r, 0≤r<H, omit exponent-zero summands. This is the complete actual kernel and cokernel at every level, including arbitrarily nonhomogeneous prior classes, not simply their orders.
+
+Write T_im=τ(A_(n−1))⊂A_n. Norm after transfer is multiplication by p: reduction of Q modulo ω equals p. Thus
+   **I=K∩T_im=τ(A_(n−1)[p])**, and
+   **A_n/(K+T_im) ≅ A_(n−1)/p A_(n−1)**.
+The latter follows from surjectivity of norm and image of K+T_im equal to p A_(n−1). Both have order p^r0, r0=min(λ,h), by the exact prior p-rank formula, where λ=deg P.
+
+The upper evaluation ρ:A_n→O/(P(α)) is surjective (the group ring evaluation is onto). On K identified with O/(P) by multiplication by ω, the evaluation ρ is multiplication by ω(α), whose uniformizer grade is h. On T_im it is zero because Q(α)=0. Hence the kernel of ρ on K is exactly I: indeed ker ρ is the image of Q times S_n, which is T_im, by the ordinary quotient O=S_n/(Q). Under the upper identification,
+ I≅Ann_(O/α^M)(ω(α))=α^(max(M−h,0)) O/α^M O.
+This implies
+   **min(M,h)=r0=min(λ,h)**,
+as an equality of the finite correction length. Via multiplication by α^(M−r0), I is isomorphic as F_p[t]-module to F_p[t]/t^r0, because r0≤h≤H, the ideal quotient O/α^r0 is killed by p and t acts by α. Likewise A_(n−1)/p≅F_p[t]/t^r0 from §19. Thus the intersection and outer quotient are each a single truncated Jordan block for the action of T; in particular A_(n−1)[p] itself is one such block, not just of the same dimension. This last fact can also be seen directly at every m: if S_m is p-torsion free and P multiplication nonsingular, then
+  A_m[p^k]≅ker(P:S_m/p^k S_m→S_m/p^k S_m)
+by sending a residue u with Pu divisible by p^k to Pu/p^k modulo P. Changing u by p^k z changes the image by Pz, the kernel consists exactly of p^k multiples by injectivity of P, and every p^k-torsion class has this form by its definition. At k=1, S_m/p=F_p[t]/t^(p^(m−1)) and P reduces t^λ, whose kernel is the indicated cyclic truncated block.
+
+### 31.2 Perfect balanced linking forms and actual norm–transfer adjunction
+
+In a cyclic group ring S_m use Y=1+T and the functional ℓ_m:S_m→Z_p selecting the coefficient of Y^0 in the cyclic basis. The bilinear pairing (x,y)↦ℓ_m(xy) is unimodular, symmetric and balanced over the commutative group ring: on basis elements Y^i,Y^j it is one exactly if i+j≡0 mod p^(m−1), and zero otherwise. Multiplication by P is self-adjoint for it. Since P is nonsingular over Q_p on S_m, define on the finite actual monogenic class presentation
+   **B_m(x_bar,y_bar)=ℓ_m(P^(-1)xy) mod Z_p ∈ Q_p/Z_p.**
+This is well defined on S_m/(P): replacing x by x+Pz changes the value by the integral ℓ_m(zy), and similarly for y. It is symmetric and balanced: B_m(c x,y)=B_m(x,c y) for all c∈S_m because the ring is commutative. It is perfect: if the pairing with every y∈S_m is integral, unimodularity of the original lattice pairing implies P^(-1)x∈S_m, so x represents zero. A finite p-group and its Q_p/Z_p dual have equal order, hence nondegeneracy gives a perfect pairing. This transport of the pairing to A_m uses the fixed global monogenic presentation.
+
+Let π:S_n→S_(n−1) be projection, and τ the map multiplying Q on a lift. Exact coefficient counting in the group bases gives
+   ℓ_n(x τ(y))=ℓ_(n−1)(π(x)y).
+Indeed Q=Σ Y^(jh), so the coefficient of the identity after multiplying is the sum of the coefficients in the appropriate residue modulo h; that is exactly lower projection. Extending to Q_p coefficients, π(P^(-1)x)=P^(-1)π(x) because the same global P is used and both multipliers are invertible on the rational rings. Thus
+   **B_n(x,τ(y))=B_(n−1)(Norm(x),y).**
+In particular the actual norm and transfer are adjoints under these perfect balanced forms. By perfection,
+   **K=T_im^⊥ and T_im=K^⊥.**
+This is an exact orthogonality statement on the fixed ordinary tame eigenspace, not an assertion about all ideal-class pairings on the full class group.
+
+### 31.3 Upper cyclotomic perfect form and orthogonal reduction
+
+On O/(P(α)) define the upper pairing
+   **B_U(u,v)=Tr_(Qp(α)/Qp)([ω(α)/(N P(α))]uv) mod Z_p.**
+This is well defined and perfect: the different exponent of O is δ_C=(n−1)H−h by the cyclotomic calculation §23, and v_α(ω(α)/N)=h−(n−1)H=−δ_C. Hence ω(α)/N generates the inverse different fractional O-ideal, and the corresponding integral trace lattice pairing on O is unimodular. Dividing that perfect lattice pairing by P(α) gives the finite perfect balanced linking pairing exactly as for B_m. All different/trace facts used here are classical local algebra and were attached explicitly in §22–23.
+
+Let ι:O/(P)→K⊂A_n be the isomorphism by multiplication by ω from §31.1. In the rational cyclic group ring the coefficient functional is the mean over N roots of unity:
+  ℓ_n(g)=N^(-1) Σ_(ξ^N=1)g(ξ−1).
+This is exact on its degree-bounded cyclic polynomial basis by the finite geometric sum, then on the rational quotient. The lower roots contribute zero to any ω-multiple. The primitive upper roots account for the trace from Q_p(α). Therefore
+  **B_n(x,ι(y))=B_U(ρ(x),y).**
+The equality is independent of the chosen polynomial lift of y. In particular the restriction to K in upper coordinates is B_U(ω(α)u,v), so its radical is Ann(ω(α))=I. Similarly on transfer image the restricted pairing satisfies
+  **B_n(τ(x),τ(y))=p B_(n−1)(x,y)**,
+by norm–transfer composition; its radical is A_(n−1)[p] transported by τ, again I. These identify the integral length defect with the precise radical of two naturally adjacent finite forms.
+
+Because K and T_im are mutual orthogonal complements and I lies in both, I is isotropic and I^⊥=K+T_im. One can see the latter by taking orthogonal complements of the sum and using perfection. Hence the exact orthogonal reduction satisfies
+  **I^⊥/I ≅ (K/I) ⊥ (T_im/I)**,
+with the indicated induced nondegenerate forms: the summands are orthogonal, intersection modulo I is zero and their sum is the whole quotient; each radical is exactly I. Their underlying groups are respectively O/α^(M−r0) and A_(n−1)/A_(n−1)[p]. Perfection on A_n also identifies the outer quotient A_n/I^⊥ with the dual I^∨ via pairing. The order of the orthogonal reduced group is p^(b_n−2r0), so the correction is completely finite and symmetric.
+
+Finally the integral CRT fiber product §29 gives a compatible exact snake sequence. The defining row 0→S_n→S_(n−1)×O→C→0, multiplied by P, has zero kernels on the first two rings, and multiplier W=t^λ on C. Thus
+  **0→ker(W:C→C)→A_n→A_(n−1)⊕O/(P(α))→C/W C→0.**
+The middle map is (Norm,ρ), and its kernel equals K∩kerρ=I. Both correction modules are single truncated F_p[t] blocks of length r0. Under the perfect forms the middle map (Norm,ρ) is adjoint to (x,y)↦τ(x)+ι(y). This provides the actual class-theoretic norm/transfer and linking-form meaning of §30's fiber-product Smith gluing, beyond a numerical invariant-factor recursion. It does not determine an arbitrary late Smith vector without the residue information of §30.
+
+**Exact controls.** Portable Node BigInt replay: six fixed small cyclic rings p=3,7,11; six exact coefficient transfer adjoints, six exact upper trace adjoints and six unimodular upper trace forms (independently using integer trace determinants), 24 literal norm/transfer/evaluation/insertion relations; 183 synthetic binomial/mixed multipliers, 549 exact self-adjoint multiplication matrices, 732 compatibility diagrams, 183 exact determinant kernel order and 183 intersection-rank checks, 785 truncated Jordan rank checks. All PASS, no floating point and no actual exceptional WSS prime. The full class-theoretic and linking-form attachment is written proof, not a native claim.
+
+Independent nonauthor mathematical audit PASS: balanced actual norm kernels and transfer cokernels, exact cyclic truncated intersection, fixed-presentation perfect balanced linking form, norm and upper evaluation adjoints, inverse different upper perfect form, isotropic gluing and CRT snake sequence. Independent full author replay EXIT0 with identical 6/6/6/24/6/183/549/732/183/183/785 counts. Portable replay available in [experiments PR #4093](https://github.com/the-omega-institute/trureturing-experiments/pull/4093). No presentation-independent ideal-class pairing or actual exceptional WSS prime asserted.
+
 ## 追加锚（本行以下为增补区）
