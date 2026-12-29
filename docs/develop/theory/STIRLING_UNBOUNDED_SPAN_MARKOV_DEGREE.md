@@ -11,7 +11,7 @@ Cross-library connection: protected `D5/S3/Combinatorics/Graph/BinaryFiberSwitch
 Let m≥2 be an integer and n=3m. For integers b≤a let P(a,b) be the descending sequence a,a,a−1,a−1,…,b,b of adjacent equal-label pairs. Set L=P(m,1), H=P(3m,2m+1), M=P(2m,m+1). Define
 A=H L M, B=L H M (concatenation).
 Let E be the length-2m list whose j-th pair is (0,2j−1) for j=1,…,m, and T the length-2m list whose j-th pair is (2m+3j−2,2m+3j−1). Set D=E E T.
-   
+
 **Theorem.** The actual displacement fibre F_n(D) is exactly {A,B}. Its two vertices admit no natural cross-edge in either direction. They differ at every one of the first 4m positions and agree thereafter. Thus every contiguous multiset-preserving substitution joining them has block length at least 4m, attained by the first-4m block exchange (two whole groups, not a single matched interval). More strongly, no change of fewer than 4m individual positions can join them, even allowing noncontiguous or non-multiset-preserving changes so long as the endpoints are distinct vertices of F_n(D). For every fixed span cap K, choose m≥2 with 4m>K. The three natural moves augmented by **all** local substitutions of span≤K still fail to connect this fibre, irrespective of the alphabet diameter, rank patterns, guards or adaptive choice of substitution. This is an impossibility for that class, not an unrestricted orbit classification.
 
 ### Existence and preliminary rules
