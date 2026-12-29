@@ -122,3 +122,13 @@ Independent mathematical review checked the normalized unequal fourth minus basi
 Reproduction: [exact experiment PR #4217](https://github.com/the-omega-institute/trureturing-experiments/pull/4217), [sealed code](https://github.com/the-omega-institute/trureturing-experiments/tree/8f9f0dc8cdc0d7566f6af3a1e58f4438d9d6e707/experiments/mub-quantitative-complement-inset).
 
 ## 追加锚（本行以下为增补区）
+## 6. Stronger single-ray partial-orbit theorem
+
+**Theorem 6.1.** Assume only the three mutually unbiased partial swapped-orbit sets from Section 1, with four-dimensional plus and two-dimensional minus sectors of the common involution. Every unit *complex ray* $d$ unbiased to their twelve rays satisfies $\|P_-d\|^2<20000/40221$. No fourth partner, orthogonality of T-images, common skew antiunitary for $d$, or fourth-basis completion is needed.
+
+Proof. If $\ell=\|P_-d\|^2$ is at least the threshold, choose the single unit minus vector $w_4=P_-d/\sqrt{\ell}$. For each prior $i$ and $a=0,1$ write $A_{ia}=\langle s_{i,a},P_+d\rangle$ and $B_{ia}=\langle w_{i,a},w_4\rangle$, using the same inner product convention. Literal unbiasedness to both prior signed rays gives $|A_{ia}\pm\sqrt{\ell} B_{ia}|^2=1/3$, hence $|A_{ia}|^2+\ell|B_{ia}|^2=1/3$. Both prior minus rays form a full qubit basis, so their two squared overlaps with $w_4$ sum to one. Each therefore lies in $[1-1/(3\ell),1/(3\ell)]$. Consequently the single Bloch direction of $w_4$ satisfies the exact same three off-diagonal dot caps $c=3407/10000$ as in Section 1, without any normalized plus projection or paired fourth ray. The other three pair caps are unchanged. The Section 2 sign switch for the fourth direction is only an abstract reversal of that real Bloch vector; the prior three corresponding swaps exchange their actual $s,w$ data together as before. Every subsequent step in Sections 2–4 concerns the three prior physical arrays, not any fourth ray. Their Gram/projector and exact Bargmann phase contradiction therefore proves the single-ray upper bound. The independent rational replay is unchanged.
+
+This applies in particular to each ray in an arbitrary fourth MUB complement of the repeated-row triple, even without common-Kramers symmetry of the fourth basis. The strict lower packet bound and correlation barycentric conclusions of Section 5 still require the actual common-Kramers three-packet frame and its sum-one mass identity. No unrestricted MUB6 assertion is made. Independent root mathematical review of this strengthened normalization and unchanged prior-array argument passed.
+
+## 追加锚（本行以下为增补区）
+
