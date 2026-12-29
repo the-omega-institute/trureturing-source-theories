@@ -2562,7 +2562,7 @@ The first two are exactly the initial scalar staircase contents for the coarse/f
 This is exact integral-basis valuation: distinct fractional powers have distinct grade residues modulo H. The same δ_j equals the minimum over all sibling pair differences (differences to the last sibling generate every pair difference by subtraction, and are a subset). If a finer projection has repeated factors no change in this scalar statement is needed; only the upper cyclotomic polynomial itself is Eisenstein.
 
 Let k_j=min(a_j,δ_j). The elementary signed coefficient relation
-   **p c_(a,p−1)=c_a−Σ_(i<p−1)D_(a,i)** 
+   **p c_(a,p−1)=c_a−Σ_(i<p−1)D_(a,i)**
 shows every fine coefficient is divisible by p^(max(0,k_j−1)), while b_j≤k_j by coarse sums and differences. Define the common residual discrepancy polynomial, using the cyclic Y basis of length N,
    Z_j(Y)=Σ_(a<N) [ (c_a−Σ_i D_(a,i))/p^k_j mod p ] Y^a ∈ F_p[Y]/(Y^N−1).
 Equivalently this is the difference of the divided lower and upper representatives, mapped to the common ring F_p[T]/T^N (Y^N=1 there). This is exactly the gluing comparison of §29 but applied to the *actual multiplier's first normalized residue* at arbitrary previous Smith shape. If k_j=0, Z_j=0 automatically by the displayed p times identity. For general k_j:
