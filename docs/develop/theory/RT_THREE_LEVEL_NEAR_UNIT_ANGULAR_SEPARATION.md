@@ -1,0 +1,30 @@
+# No collapsing projective axes in the exact three-level near-unit residual
+
+Dec30 2026. Prospective dec30-rt-three-level-near-unit-angular-separation-prereg.md. Actual protected #1694/#1695 three-level finite carrier/isolated unit, #1640 and actual EqualRadiusReflectedContact.literal_reflected_coefficients_unique (blob eb7a1b2832b26a128095647fadbc3e03dcb4f86e), #1724 singleton, #1730 a<7/3, #1684 a>501/500, prior dec30-rt-three-level-near-unit-high-count-proof.md establishes uniform absence of high signed angular pairs ≤π/3 near t=1. New structural compact separation, not full t-gap or arbitrary-level theorem.
+
+## Statement
+
+In actual finite positive-price reciprocal rank-two PSD no-both-active distinct pair ordinary CP-gap rows with positive-price zero and pair-only zero contacts, exact three nonzero normalized squared radii {1/a,1,a}, there exist absolute η,α>0 such that δ=1−t<η implies distance between every two distinct projective axes at least α in [0,π/2]. In particular no sequence of unit axes collapses as t→1. Combined with previous theorem H≤4 and finite carrier this retains distinct limiting directions, but does not exclude all near-unit rows.
+
+## 1. Close unit contact lemma in the limit regime
+
+Suppose a sequence δ_j→0 of actual rows has two distinct unit projective axes with separation γ_j→0. Orient both representatives toward same signed cluster using real reciprocal partner existence, so γ_j actual signed gap, s_j=sin(γ_j/2)>0→0,c_j=cos(γ_j/2)→1. Endpoints A=(c,−s),B=(c,s) in moving chart. As in #1694 and earlier close-pair lemmas, their positive pair ℓ_AB=1+cosγ→2 must have actual true atom outer, since any middle gain difference ≤2√a s→0 whereas ℓ_AB>1. Consecutive positive pair impossible. A third ray in opposite endpoint minor cone has endpoint gain sum≤2−(1+cosγ)/√a≤2−(1+cosγ)/√(7/3)<1 for all sufficiently large j (upper limit <1), so exact ordered triangle cannot give ℓ_AB→2. Excludes even individual middle in that cone, and three-ray support. No zeros, paired axis or duplicates by actual support scope and prior results. Thus every such contact for sufficiently large j has exactly outer four distinct ray atom A,X,Y,B (or reverse). All gains strict.
+
+Middles X=(x,v),Y=(y,−w), squared radii B,C∈{a,1,1/a}. Exact ordered triangles:
+ δ x²+2c x=t cosγ−1+δ s² B,
+ δ y²+2c y=t cosγ−1+δ s² C.
+Since |x|,|y| bounded by √(7/3), denominator 2c+δ x→2 uniformly, both RHS→0, giving x,y→0. In fact RHS=−δ+(δB−2t)s²<0 eventually, hence x,y<0. Vertical absolute heights bounded below by positive constant since B,C≥3/7. Opposite cone exclusion and strict positive balance force opposite actual vertical signs, so v and w have same strict sign. Subtract horizontal equations to get
+ |x−y|=[δ s² |B−C|]/[2c+δ(x+y)]=o(s).
+Actual gain order ℓ_AY−ℓ_AX=c(y−x)+s(v+w)>0 thus forces v,w>0 eventually, even if s goes to zero faster than δ. Also ℓ_AY−ℓ_AX→0, and exact middle ordered triangle gives 0≤ℓ_XY≤difference, so ℓ_XY→0. Then ℓ_XY=1+xy−v w implies v w→1, hence B C=(x²+v²)(y²+w²)→1. Passing to subsequence with a_j→a_*∈[501/500,7/3] and fixed middle types, possible products {a_j²,a_j,1,1/a_j,1/a_j²}; all except1 bounded away from1 by actual a lower gap. Therefore eventually the only possibilities are both unit or one high and one low. If high-low, their actual projective angle tends to0 because horizontal x,y→0, opposite vertical signs; the high feature and actual reciprocal high partner of low have same oriented angle tending to0. Distinct axes by paired-axis lemma (cannot be on a paired axis in this atom). This contradicts previous uniform high angular gap >π/3. Thus every such close-unit-pair sequence eventually has exclusively unit middles in every true contact (otherwise select bad contact subsequence and repeat argument).
+
+## 2. Reflected all-unit atom and opposite middle contradiction
+
+With B=C=1, same exact horizontal equations and factor 2c+δ(x+y)>0 give x=y; positive vertical signs give v=w=√(1−x²). This is literal reflected all-unit chart: endpoints A,B, middles X,Y exchanged by reflection through midpoint axis. All four distinct axes and strict gains; no adjacency hypothesis needed for protected EqualRadiusReflectedContact uniqueness because outer and reflection have already been shown. Thus at given t, all such charts have exactly same endpoint gain C_AB (and angle γ). Equivalently derive by #1640 reversal-even/odd Gram determinant and strictly increasing polynomial in its positive gauge parameter, valid for any such strict outer reflected chart.
+
+The actual reciprocal unit partner of Y is −Y=(-x,v). It and X=(x,v) lie on distinct axes, with small positive signed angular gap γ′ and sin(γ′/2)=|x|→0 (x<0). Apply §1 to this new unit pair sequence: its true atom also entirely unit with reflected chart eventually. At each j both charts share same t, so literal unique endpoint C forces γ′=γ, hence s=|x|. But in original chart exact normalized triangle:
+ 2 s v = ℓ_AY−ℓ_AX = ℓ_XY(1+(δ/t)ℓ_AX)=2 x²(1+(δ/t)ℓ_AX).
+Since consecutive ℓ_AX<1 and t+δ=1, right side <2x²/t. Divide positive s=|x|>0 to obtain t v<|x|. This contradicts t→1,v→1,x→0. Thus no collapsing unit pair in any δ→0 sequence.
+
+## 3. All projective axes stay separated
+
+If no positive uniform η,α existed for unit-unit separation, choose δ_j<1/j with two unit projective axes of distance<1/j, already contradicted. For high/high distinct axes, same acute signed pair gaps >π/3 near δ-small by prior theorem; if projective closeness instead means their high vectors nearly antipodal, floor a cos γ≥−1 bounds opposite angle π−γ≥arccos(1/a)≥arccos(500/501)>0. Every nonunit axis has one high vector. For high/unit projective angle d∈[0,π/2], both unit signs actual, so floor gives |normalized high·unit|=√a cos d≤1 ⇒ d≥arccos(1/√a)≥arccos√(500/501)>0. Taking minimum of these fixed separations and unit α proves statement. This is uniformly separated limiting direction geometry; it neither supplies explicit α,η nor closes all finite parameter limits. Exact companion tests polynomial identities and strict selected order inequalities, not an approximation argument.
