@@ -1,0 +1,39 @@
+# Sharp signed cyclic preparation precision and finite determination of the actual golden eigenfield
+
+Preregistered dec30-wss-signed-cyclic-preparation-precision-prereg.md; actual signed multiplier source WSS_EXCEPTIONAL_CAYLEY_GLOBAL_HISTOGRAM.md §§17–20,39,44.3, prior #1612 all-depth Laurent conductor, #1631 all-relative normal obstruction, #1635 exact radical test, #1645 signed sibling and prior Fibonacci coarse extraction. New result is mixed coefficient precision and embedded field determination, not an assertion of exceptional occurrence.
+
+Let actual D=1 and λ=(p−1)h,h=p^s, p odd ≠5. Assume exact contact P=Q+p^(r+1)B, Q=Φ_(p^(s+1))(1+T), monic distinguished P=prepared factor of actual f, deg B<λ and B(0) unit, 1≤r≤s. Let β a root, L=Q_p(β), v_L(β)=1, v_L(p)=λ. This is Eisenstein by constant coefficient. Denote Ω_k=(1+T)^(p^k)−1. For k≥s+1 let z=r+k−s. Let F_k be the actual size-p^k signed cyclic multiplier in T coordinates (the earlier F(Y), evaluated at Y=1+T). Let G be ANY integral polynomial representative of this signed row at precision p^b with b≥z+1, so f−G∈(Ω_k,p^b) in Z_p[[T]]. Its distinguished prepared polynomial P_G has degree λ. Then
+    v_L(Ω_k(β))=z λ+h,
+    v_p((P_G−P)_i)≥z+1 for i<h, and ≥z for h≤i<λ.
+The latter precision is sharp: when b is arbitrarily large and the series changes by a unit constant multiple of Ω_k alone, the coefficient i=h changes at exact depth z. Thus one cannot generally replace this mixed precision by uniform z+1. Sharpness is in the abstract analytic perturbation family only, not occurrence of another actual golden prime.
+
+## 1. Exact valuation and mixed precision
+
+Ω_s(β) has grade h: modulo p it is T^h, and all lower terms have grade ≥λ, while h<λ. Since Ω_(s+1)=Q Ω_s, and Q(β)=−p^(r+1) B(β), B(β) is unit, the grade is (r+1)λ+h. For any element x of grade t>λ/(p−1)=h, its binomial increment (1+x)^p−1 has grade λ+t. The linear term p x has that grade; intermediate terms grade λ+j t > λ+t, and the last grade p t>λ+t. Induction gives zλ+h for Ω_k. No μ_p assumption on L needed.
+
+Modulo p, Ω_k=T^(p^k) and the residue f has exact initial degree λ<p^k. Thus G has initial degree λ as well, and Weierstrass preparation yields a monic distinguished P_G of degree λ with unit U_G. Since f(β)=0 and bλ≥(z+1)λ>zλ+h, evaluate G−f at β to get v_L(G(β))≥zλ+h. U_G(β) unit, hence same inequality for P_G(β). As P monic of degree λ, P_G(β)=(P_G−P)(β). The basis terms c_i β^i have grades λ v_p(c_i)+i, distinct modulo λ for distinct i; hence there is no cancellation at the minimum. For i<h this forces v_p(c_i)≥z+1, and otherwise ≥z. Conversely these coefficient constraints imply that grade. If G=f+cΩ_k with c unit, evaluation has EXACT grade zλ+h, so the unique minimizing coefficient is i=h and v_p(c_h)=z. This perturbation can be an infinite series, but both are exact prepared factors; finite controls below also realize it with polynomial series. Such perturbation is not asserted to be a genuine signed golden series.
+
+## 2. Finite polynomial preparation with no infinite unknowns
+
+The actual row representative G=F_k mod p^b is an explicitly finite polynomial; choose least-residue signed coefficients and substitute Y=1+T or take any polynomial representative. One computes P_G modulo p^b by ordinary monic Hensel factor lifting: modulo p factor G=T^λ U_0 with U_0(0)≠0. At precision p^j, suppose P_j monic of degree λ and U_j polynomial, product congruent G. Let E=(G−P_j U_j)/p^j modp. Solve A U_0≡E mod T^λ uniquely with deg A<λ by triangular multiplication, then D=(E−AU_0)/T^λ. Set P_(j+1)=P_j+p^j A, U_(j+1)=U_j+p^j D. Product congruence holds mod p^(j+1). The first factor remains monic; the second remains unit modulo (p,T). Formal uniqueness identifies these computed factors with the exact prepared factor: at each lifting step the same triangular A is forced even for a formal unit. No coefficient division by a nonunit. G's finite polynomial degree can be large but finite.
+
+Consequently for desired uniform depth p^m, any k≥s+1 with r+k−s≥m and b≥m suffices, even if b<z+1: direct evaluation gives min(zλ+h,bλ)≥mλ. Mixed precision as stated requires b≥z+1.
+
+## 3. Exact conductor from the actual signed row without independent conductor assumption
+
+Take k=2s+1−r (≥s+1) and b=s+1. Then z=s+1, and the preceding uniform result determines the full P modulo p^(s+1). This determines B modulo p^(s−r), exactly the maximal digit depth of the #1612 conductor test. Run its genuine normalized Laurent norm chain tests for all 1≤d≤s−r; a is the largest r+1+d passing, including d=0 automatically. Thus the actual maximal abelian conductor a is determined by ONE finite signed coarse cyclic row, with no assumed a=s and no independent infinite preparation. If r=s, a=s+1 already forced; no digits are needed.
+
+For r≥2 this fully decides normality using #1631 (normal iff abelian iff a=s+1). For r=1 and a=s+1 the actual L is abelian; for r=1,a=s one may apply #1635 radical membership directly using B modp reconstructed above (when s≥2), or use the previous signed sibling/Fibonacci criterion with its now verified conductor. For r=1,a<s, #1631 only gives a necessary radical condition, not sufficiency; no normality inference from that condition alone. The case s=1 always has a=s+1. The next section gives a separate exact field determination for ALL a, avoiding any unproved classification of the lower-a nonabelian branch.
+
+## 4. Embedded field determination at finite precision, all relative degrees
+
+For ANY monic Eisenstein polynomial P of degree λ=(p−1)p^s, the different grade δ=v_L(P′(β)) is at most (s+1)λ−1. Indeed derivative terms i c_i β^(i−1), 1≤i≤λ, have pairwise distinct grades mod λ (ignore zero coefficients); the leading term has grade sλ+λ−1. The minimum cannot cancel. This bound holds without normality.
+
+Choose one actual signed row at k=3s+2−r, precision b=2s+2. Then z=2s+2, and the uniform precision theorem gives P_G≡P mod p^(2s+2). Let P_* be the monic degree-λ polynomial obtained by the finite Hensel lifting procedure, with remaining coefficients canonical representatives mod p^(2s+2). It is Eisenstein since P is, and
+    v_L(P_*(β))≥(2s+2)λ>2δ,
+    v_L(P_*′(β)−P′(β))≥(2s+2)λ>δ.
+The derivative estimate follows termwise because powers have nonnegative grades and integer i has nonnegative valuation. Thus v_L(P_*′(β))=δ. Strong Hensel lemma in the complete field L supplies a root β_*∈L (indeed one at distance grade ≥v_L(P_*(β))−δ). Since P_* Eisenstein, [Q_p(β_*):Q_p]=λ=[L:Q_p], proving Q_p(β_*)=L AS EMBEDDED FIELDS for the Hensel-chosen root. Other roots may generate conjugate fields; no arbitrary choice of root identified as the original field. This fully eliminates the infinite characteristic preparation from the actual embedded field problem, including normality, ramification and all local invariants. It does not constitute an explicit uniform closed normality classification for r1,a<s, nor a native Lean field proof. It gives a finite exact defining polynomial and actual embedding rather than just an approximation or abstract coefficient census. Improved input-specific precision may use actual δ, but no optimal uniform field cutoff asserted.
+
+## 5. Exact controls
+
+The companion constructs literal Q using binomial sums, literal Ω via modular repeated powering in Z/p^b[T]/P, and independent finite monic Hensel factor lifting of P(1+2T)+Ω. Checks the exact valuation, every predicted coefficient depth, exact equality at h in the sharp perturbation and same depth under a finite coefficient perturbation at p^(z+1). Seven fixed synthetic Eisenstein panels (p=3,7,s=1..3) with three B variants each, actual hosted PASS 21 panels, 630 coefficient checks, 21 exact grades, 21 sharp coefficients, 630 perturbed precision checks; all purely conditional arithmetic, not an actual exceptional-prime search. The actual field assertion is proved by strong Hensel and degree, not inferred from finite controls.
