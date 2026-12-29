@@ -64,7 +64,7 @@ For the three PRIOR sets after consistent swaps, let A_ij=<s_{i,0},s_{j,0}> and 
 By the minus qubit formula,
 
   |B_ij|²=1/3+e_ij,  |A_ij|²=1/3−e_ij.
-  
+
 For opposite indices across prior sets, |<w_{i,0},w_{j,1}>|²=2/3−e_ij and hence |<s_{i,0},s_{j,1}>|²=e_ij. The analogous same/opposite relations hold upon swapping both indices. In particular the same-sign opposite-label plus overlap |<s_{i,1},s_{j,1}>|²≤1/3.
 
 Choose two prior labels i,j for which e_ij is minimal (≤S/3). Let P be the orthogonal projection in the plus C^4 onto the span of s_{i,1},s_{j,1}. Their two-column Gram K has unit diagonals and off-diagonal modulus ≤1/sqrt(3)<3/5, so is invertible and its smallest eigenvalue exceeds 2/5. For any u in plus C^4, writing a=(<s_{i,1},u>,<s_{j,1},u>), the exact orthogonal projection formula gives ||Pu||²=a* K^{-1} a ≤ (5/2)||a||². Apply this to u=s_{k,0}, k=1,2,3. The own-label overlaps vanish exactly; for the other labels the squared masses are e. Summing the six coordinates, the edge ij appears twice and the other two once, so
@@ -131,4 +131,3 @@ Proof. If $\ell=\|P_-d\|^2$ is at least the threshold, choose the single unit mi
 This applies in particular to each ray in an arbitrary fourth MUB complement of the repeated-row triple, even without common-Kramers symmetry of the fourth basis. The strict lower packet bound and correlation barycentric conclusions of Section 5 still require the actual common-Kramers three-packet frame and its sum-one mass identity. No unrestricted MUB6 assertion is made. Independent root mathematical review of this strengthened normalization and unchanged prior-array argument passed.
 
 ## 追加锚（本行以下为增补区）
-
