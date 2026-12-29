@@ -1,0 +1,47 @@
+# Entire five-label full-cross no-zero near-unit CP equality without reciprocity
+
+Dec30 2026. Prospective extension dec30-rt-nozero-five-label-full-cross-cp-prereg.md. Removes the single-ray condition from preceding five-label result. Actual protected #1524 RT_NONUNIFORM_SIGNED_RANK_ONE_FOUR_CP.md blob ea147f394a2beda4519b33113abfb9e77e85faca §§1–2 supplies square-kernel pivot and literal physical moments, #1562 actual raw arity≤4, #1610 actual ordered price/gauge, and newly proved dec30-rt-nozero-fullcross-orientation-proof.md supplies exact separator (distinct coalescing rays give all six gains strict and angular orientation without reciprocity). Previous nozero unit-limit and antipodal-three-cluster-extension theorems handle <4 limit directions. This is an actual ordinary CP equality theorem, not just directional classification.
+
+## Statement
+
+Every sequence of genuine actual rank-two geometric PSD no-bidirectionally-active optimal rows on positive-price support, no zero labels, exactly five actual positive-price labels, t→1 and η=max| ||w_i||²/(1−t)−1 |→0, has CP-rank(L)=rank(L)≤3 eventually. No reciprocal partners, same-ray copy geometry, fixed branch sizes or price spread assumed. Equivalently no genuine five-label ordinary CP-gap sequence can approach this near-unit singular limit. This follows below for full-cross Hausdorff limit; any other directional limit already gives at most four labels eventually by preceding theorem. Arbitrary sequence can extract directional Hausdorff limits by compact circle, so failure infinitely often contradicts those subsequence results. Not a general five-label result at arbitrary t or unequal radii.
+
+## Set-up and prior coalescing pair constraints
+
+In a full-cross limit, four shrinking oriented clusters nonempty and five labels means exactly one doubled cluster. Call its high/low W labels a,b (strict W because positive dot), its two orthogonal singleton intermediates x,y, and its opposite singleton z. Mandatory a,b co-contact has EXACT support a,x,y,b, both intermediate W strictly between endpoints, and every true atom containing a,b has exactly this support. Size≤4 from #1562 and uniform selected limit geometry. If a,b actual same signed ray, preceding five-label single-ray theorem applies (all other clusters singleton automatically). Assume distinct rays for remaining proof. Orient/reflect a direction angle0, b angle γ>0 tending to0. The exact separator result gives x (higher W intermediate) direction near π/2, y (lower W) near 3π/2, because high→low angle positive. All six C on S={a,x,y,b} are strict and W_a>W_x>W_y>W_b. Write angle of z as π+s with s→0. Distinct actual label feature magnitudes positive. In normalized v=w/√δ, endpoint and z magnitudes tend1. Distinguish s outside vs strictly inside (0,γ), even when γ arbitrarily tiny. Use normalized gain ℓ=(C−t)/δ; uniformly ℓ_az,ℓ_bz→0; ℓ_ax,ℓ_ay,ℓ_bx,ℓ_by,ℓ_xz,ℓ_yz→1; ℓ_ab→2. Thus for late rows every orthogonal cross pair strict, and any ordered atom with z and an endpoint with an orthogonal singleton between them in W order is impossible: actual multiplicative triangles give outer C≥each inner (equivalently outer ℓ≥inner), contradicting near-zero vs near-one gains. This observation permits even possible ties between z and endpoint; all cross comparisons with x or y are strict from ℓ→1.
+
+## Case I: opposite singleton outside the open antipodal wedge, positive elimination
+
+If s≤0 rotate horizontal axis along a at angle0, giving a transverse0, b transverse positive, z transverse nonnegative (angle π+s, sin=−sin s≥0). If s≥γ rotate horizontal axis along b, and reflect transverse coordinate, so b transverse0, a transverse positive, z transverse nonnegative (angle π+s−γ). This reflection does not imply any physical route reversal. In either case one orthogonal singleton has positive transverse coordinate, denote retained x′, the other y′ has negative transverse coordinate and is to be eliminated. Write w_i=(H_i,V_i) in the chosen coordinates. Then V_a,V_b,V_z≥0, V_x′>0,V_y′<0. For every true product u exact balance implies
+ u_y′ = Σ_{i in {a,b,z,x′}} (V_i/|V_y′|) u_i,
+a fixed nonnegative linear combination. Substitute in horizontal balance. Effective coefficients D_i=H_i+H_y′ V_i/|V_y′|. For late rows D_a,D_b>0 and D_z<0, since normalized H_a,H_b→1,H_z→−1,H_y′→0,V_a,V_b,V_z→0, |V_y′|→1 (all ratios invariant to common √δ). For x′ the sign is forced EXACTLY by actual mandatory a,b contact: its retained z coordinate is zero and a,b,x′ all strictly positive; therefore D_a u_a+D_b u_b+D_x′ u_x′=0, giving D_x′<0. No horizontal sign estimate on x′ needed.
+
+Retained four-label moment, scaled by positive |D_i|, is PSD entrywise nonnegative with square signed kernel (+,+,−,−), rank≤3; removed y′ recovered via a nonnegative row lift, preserving ordinary rank and CP-rank in both directions. As in preceding single-ray proof, moment product
+ L_ab L_{x′z} > one of L_{a x′} L_{bz} or L_{az} L_{b x′}
+follows because ab and x′z are strict actual saturated, opposite-cluster az,bz at least have actual upper bounds, both C_ab C_x′z exceed corresponding crossed C products for late rows by normalized gain sum difference→2, and since W_b<W_x′<W_a, the minimum-price products EXACTLY match if W_z≤W_x′ (choose az,bx′) or W_z≥W_x′ (choose ax′,bz). Same positive common prefactors and scaling cancel. Protected #1524 square criterion yields CP equality by one nonnegative pivot and rank≤2 residual; lift removed coordinate positively. Thus CP equality in entire outside wedge, including boundary s=0 or s=γ.
+
+## Case II: inside antipodal wedge 0<s<γ, exact missing edge
+
+We show any actual atom containing b,z necessarily has W_z<W_y, while any containing a,z has W_z>W_x.
+
+First consider b,z. Size2 cannot balance because directions not antipodal (s<γ). Size3 other coordinate cannot be a, since every actual a,b contact requires both x,y and excludes z. Cannot be x either: angular directions b=γ, x nearπ/2, z=π+s all lie in arc [γ,π+s] of width π+s−γ<π, hence strictly positive combination cannot sum zero. (Actual x lies between endpoints for late rows.) Therefore size3 third must be y. A size4 b,z atom also cannot contain a by mandatory a,b support, hence must contain x,y, in particular y. In either case y co-supported, W_y>W_b, and z,y strict W inequality. If W_z>W_y, y lies between b,z in order and normalized outer ℓ_bz≥ℓ_by by actual ordered triangle monotonicity; but ℓ_bz→0 and ℓ_by→1. Contradiction. Thus W_z<W_y.
+
+For a,z, size2 impossible (s>0), size3 b impossible as before, and y impossible because angles z=π+s, y near3π/2, a represented2π lie in arc [π+s,2π] width π−s<π. So size3 third must x; size4 must x,y because b excluded. Thus x co-supported, W_a>W_x, z,x strict distinct. If W_z<W_x then x lies between a,z in order, ℓ_az≥ℓ_ax contradicts limit. Thus W_z>W_x.
+
+Since W_x>W_y, these necessary conditions cannot both hold. Consequently at least one of L_az,L_bz is EXACTLY ZERO (not merely small or inactive route). Indeed a positive nonnegative moment would give at least one actual atom; absence of contact means all summands zero. This does not assume C_az or C_bz strict, nor identify flooring with zero moment.
+
+## Exact endpoint Schur pivot with missing cross
+
+Use zero-moment endpoint j∈{a,b} with L_jz=0. Its diagonal Ljj=k n_j π_j d_j>0, d_j=min(n_j,k)/k≤1. The Schur residual eliminating j is PSD. Every residual pair involving z is unchanged (zero eliminated component), hence nonnegative. Other residual pairs lie entirely in S={a,x,y,b}, where every pair is strict and actual contact order has literal C_ik=C_ij C_jk/t. Show nonnegative pivots at either end of this four-label chain.
+
+If j=b (lowest W in S), for any two remaining S labels i,l with W_i>W_l, literal L_ib/L_lb=n_i C_ib/(n_l C_lb)=n_i C_il/(t n_l). By PSD Cauchy L_lb²≤L_ll L_bb, hence
+ L_ib L_lb/L_bb ≤ (n_i C_il/(t n_l)) L_ll
+ = (k/t)n_i π_l C_il d_l = L_il d_l ≤ L_il.
+If j=a (highest W), for remaining i,l with W_i>W_l, L_al/L_ai=π_l C_al/(π_i C_ai)=π_l C_il/(t π_i). By Cauchy L_ai²≤L_aa L_ii,
+ L_ai L_al/L_aa ≤ (π_l C_il/(t π_i)) L_ii
+ = (k/t)n_i π_l C_il d_i = L_il d_i ≤ L_il.
+All residual offdiagonals nonnegative, diagonals by PSD. Since rank L≤3 by GL=0 and rank G2 on five labels, residual rank≤2 and CP equality by planar Gram quadrant rotation (protected #1524). Removed pivot column L_{:,j}/√Ljj is nonnegative, append it to residual factor lifted by zero pivot row. Exactly rank(L) columns, hence CP equality. This case uses the exact zero Gram moment (not zero C coefficient) established from atom support; it does not require W_z globally comparable with a,b.
+
+## Scope and checks
+
+Both outside and inside wedge cover every actual distinct-ray fifth-label arrangement in the near-unit full-cross sequence. Same-ray covered prior, and non-cross directional limits already closed. Thus five-label entire no-zero rank-two no-lock near-unit ordinary CP gap is excluded. Combined with rank≤2 for ≤4 labels, any such hypothetical ordinary CP-gap sequence must eventually have at least SIX actual labels. No statement for no-zero unequal radii away from η→0 or t not→1, and no six-label claim. Exact supporting replay tests angle-semicycle geometry, endpoint monotonic exclusion, positive elimination sign, and the exact algebraic Schur ratio inequalities; these are synthetic controls, not complete optimizer constructions. Written proof only.
