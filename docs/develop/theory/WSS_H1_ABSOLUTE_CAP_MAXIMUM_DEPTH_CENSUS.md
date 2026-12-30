@@ -1,0 +1,74 @@
+# Exact h=1 absolute-cap field census via high-exponent class-two predecessor lifts
+
+Source-first actual protected all-first-departure theorem (uniform per A,J embedded field count), elementary-tail complete theorem and #1865 class-two high-exponent group/arithmetic structure, #1879 first class3, #1892 through-next-trivial-top complete conditional branching, and absolute χ-wrap barrier (independently reviewed). Here classify the high-exponent gap on precisely those h1 lineages which can reach their absolute cap. No assertion counting all branches that stop earlier. Benign conditional local number theory only.
+
+## Statement
+
+Fix actual prescribed golden base F_a,D=r=1,e=1,b=B0≠0, p≥7,q=p−1,s=a−1, and literal pure Y first nonabelian departure h=1 at n0=tq+3, t≥1, J≠0. Put ρ=tq+2, n_s=(t+1)q+2 (last elementary-W stage), n_f=2tq+3 (last class2), n_cap=(2t+1)q (last possible h1 depth by absolute χ barrier). To reach n_cap, the earlier conditional theorem requires s≥t+2 and all free K_l=J for even l=2,..,q−4; this makes K0,..,K_(q−3)=J and forced early K_(q−2)=3J. Additionally actual last class2 scalar condition forces normalized scalar on C/W
+   A≡1+(-1)^t J p^t mod p^(t+1).
+These are NECESSARY and SUFFICIENT over actual prescribed first-departure/elementary predecessor data. More precisely:
+
+For each actual field at n_s with s≥t+2, with fixed A on quotient C/W (length ρ) satisfying the displayed congruence, there are exactly
+   p^((t−1)(3q/2−1)+2)
+embedded fields at n_f retaining literal pure Y and same h1 first departure. This counts the high-exponent class2 gap, regardless of whether early K later survive (J determines scalar criterion, not K). If additionally all free K₂,...,K_(q−4) equal J, every one continues through first class3 and the #1892 stages; the exact total descendants at n_cap per such actual n_s field are
+   p^[t(3q/2−1)−1].
+Together with earlier exact elementary per-A,J counts, the total **actual embedded h1 fields of first departure t at their absolute cap n_cap**, for fixed prescribed base F_a as above, is
+   0 if s<t+2,
+   (p−1) p^[t(5q/2−2)+q+1] if s≥t+2.
+This resolves a previously unknown actual field count at maximum allowed nonabelian literal pure Y depth, not the general WSS occurrence or total at arbitrary depth. Note t=1 works: n_s=2q+2, only one high-exponent class2 step to n_f=2q+3.
+
+## 1. Actual high-exponent class2 brackets: all lifts with elementary predecessor
+
+For n_s<n≤n_f, previous barrier proves that every actual candidate C is class2 with additive R=O/(π^n), W=π^ρR, β multiplication ζ, b=1. We construct all lifts of given actual preceding such marked C, and verify their genuineness. W length w=n−ρ in [q+1,tq+1], W⊂p^tR, W²=0 because n≤2tq+3<2ρ=2tq+4. Actual class2 tame τ_C=Gσ, G−g∈W, g=σπ/π. For central W bracket, inputs differ from gσ by W and outputs differ by product W²=0, hence literal actual β/tame bracket iff equivariant with natural gσ. No change of literal b normalization necessary in this interval.
+
+The protected integral exterior augmentation decomposition Λ²I=Z_p(χ̃) ⊕ free L-blocks P_j for odd j=3,..,q−1 is exact. Class2 norm-pair condition kills precisely the χ line (norm multiples in free blocks map zero since Φ annihilates R). Every preceding actual bracket is given by matching tame eigenvector images of these free generators. Lift each into W by q-eigen averaging (surjective onto old eigenline), zero on χ line. Quotient π^n input killed because p^floor(n/q) kills W: if w=aq+b,0≤b<q then floor(n/q)=t+a+floor((b+2)/q)≥a+1 for b>0 and ≥a if b=0. β-equivariance makes descent in both inputs automatic. Every lift has unique/ p choices according as new top char ψ=χ^n is or is not one of odd generator chars j=3,..,q−1: difference top map determined by one matching free generator, χ line fixed zero. Thus p choices exactly at odd nonχ, one otherwise including χ itself.
+
+Centrality for constructed lifts: if n<n_f then p^t W=0 (w≤tq), and W⊂p^tR, so B(C,W)=0. At n_f, p^t W is last line, p^t TW=0. Each w∈W has p^t preimage in π²R. Early first departure bracket vanishes on T² (h1 radical) so B(C,π²R)⊂TW, killed by p^t. Hence W central at final too. First nonzero bracket J persists, β-iterates span W; actual bracket range is exactly W, not just a prescribed containing ideal. Norm pair zero by integral decomposition, so class2 C true BCH with actual literal norm product1.
+
+Check lower weight for every lift rather than infer from aggregate: want B(T^i R,T^j R)⊂T^(i+j+2)R for all i,j. Write i=qa+r,j=qb+u with 0≤r,u<q. Actual cyclotomic powers give T^i R=p^a T^rR and similarly, so bilinear bracket lands initially T^(q(a+b)+ρ)R. If t≥2 then ρ=tq+2≥r+u+2 and bound follows. If t=1 and r+u≤q, same inequality. Remaining t=1,r+u>q: actual elementary terminal n_s has support total≤q (h=1, offset q−1), brackets of T^r,T^u vanish in that quotient, so current B(T^rR,T^uR)⊂T^(ρ+q)R. This yields stronger bound since ρ+q≥r+u+2. All high input ideals handled, including n−1 central. Lower y shift and true α−I raising verified below. Thus arbitrary normalized bracket lifts are valid class2 lower-filtered Lie brackets.
+
+## 2. Exact α action and final scalar digit
+
+A rational on R/W is fixed once original metabelian quotient of length ρ is chosen; use one integer representative modulo p^(t+1) for every lift, write α=A+F where F:R→W. Protected actual class2 recurrence (#1865 §4) gives
+ F(Tv)−T F(v)=A B(b,βv),
+ F(T^i b)=T^i u + A Σ_(j=0..i−1)T^(i−1−j)B(b,β T^j b), u=F(b).
+For any u lifting preceding F(b), recurrence descends by exact norm-pair identity and lower weight (same protected formal Φ relation and T^n relation). It reduces to previous actual F and raises filtration (u deep, each B has degree≥j+2). Necessary/sufficient Lie preservation is F|W=(A²−A)I, because W central and α on C/W scalar; checking w0=T^ρb suffices as F T=T F on W.
+
+For n<n_f, W⊂p^tR and p^tW=0, so F(W)=0 for any such additive F; scalar condition A²−A kills W required. At n_f, p^t preimage of w0 leading (-1)^t T²b. Actual first early reduction gives F(T²b) leading Jw0 (recurrence h1), F(T^i b)∈TW for i≥3, consistent for every ordinary lift; multiply p^t and kill TW. Thus F(w0)=(-1)^t J p^t w0, where w0 has additive exponent p^(t+1). Exact condition
+ A²−A≡(-1)^t J p^t mod p^(t+1)
+equivalent to A≡1+(-1)^t Jp^t mod p^(t+1), since A≡1 modp and J≠0. Hence this pinned A is NECESSARY to reach n_f. It also suffices for α preservation at every earlier intermediate: A²−A divisible p^t and W exponent≤p^t before n_f. This is independent of all lift parameters u or new bracket coefficients. No lost hidden extra scalar at χ: any additive α reducing old one has fixed quotient scalar A; variation of u accounts for all high scalar digits that act trivially on R/W.
+
+For pinned A, all valid recurrence maps α invertible, preserve Lie, extend to N=C with β-conj y and y^p=S∈top. If ψ≠χ then S0 forced; if ψ=χ choose any of p S, provided prior S0 (at preceding trivial top automatic). Actual norm identity ensures (cy)^p=S and α fixes S. Actual τ_C=Gσ as §1 preserves bracket, extends τ_N(y)=y^r (r Teich mod order y, with τ(S)=rS if nonzero); genuine cy→(cy)^r and τ_N order q. Conjugate affine α family by τ_N, all send y→cy because unique rth roots in finite p-group and same literal relation. q averaging on additive F maps gives tame-compatible α reducing previous one. Difference of two such lifts sends b to top, intertwines β (F discrepancy homogeneous) and tame, hence factors leading χ→ψ. Exactly one such lift unless ψ=χ, then p (every multiple of top is allowed and same recurrence). α choice independent of S because τ_C on R uses actual partial norm over exponent r reduced mod p: any extra multiple of p contributes cy^p y^−p=1. Conversely actual α has this exhaustive form. No φ issue at χ because actual/constructed class2 has cyclotomic ring from norm-pair theorem.
+
+## 3. Exact large-exponent carry, and B eligibility
+
+Assume s≥t+2. This covers all lineages reaching cap by prior #1892, and is explicit restriction for this high-exponent census. W exponent≤p^(t+1), A−1 valuation t, n≤2tq+3 so ceil(n/q)≤2t+1. Exact #1865 formulas for α^m:
+ - on C, α^m scalar A^m plus F term with factor A^(m−1)N_m(A), where N_m(A) valuation s so correction vanishes and A^m=1 by LTE (t+s≥2t+2);
+ - y prefix N_m(A)b+M_m(A)u, v_p(M_m(A))≥s (exact geometric sum formula); correction zero.
+Thus α^m identity on C and y prefix simply N_m(A). Choose B solving πB=−N_m(A), always possible. If qs<n, B leading degree qs−1≥q(s−1)≥q(t+1); if qs≥n, B lies in top, whose degree≥(t+1)q at all stages n>n_s. Hence B∈p^(t+1)R, radical because p^(t+1) W=0, and F(B)=0. Scalar (A−1)B lies p^(2t+1) R=0 for n≤2tq+3 (since n≤(2t+1)q), so α(B)=B. Inner(B) on C identity and on y exactly −πB, no bracket term. Therefore α^m=Inn(B) exactly, independently of bracket, α, S choices.
+
+All solutions B affine top Z and stable under actual tame: τ commutes α, so Inn(τ B)=Inn(B); difference lies center of N∩C=ker T=Z. q-average gives tame-fixed B, unique when ψ≠1, p choices when ψ=1. This gives genuine central carry construction of P by x^m=B with all literal weights validated, no other conditions.
+
+When preceding top is nontrivial, reduction of chosen B is automatically preceding unique tame-fixed solution. When preceding top trivial and current χ, current B unique determines exactly one of preceding p B choices: because all satisfy πB=−N_m(A) with fixed rational A, the current solution mod top and tame-fixedness independent of new α,S (and unique bracket), and top lifts at preceding stage exhaust that affine solution space. Independence of tame action from new α/S already noted; prior group τ on C fixed. Thus **only 1/p of preceding B choices** eligible at χ. This is a selection of group presentations (each preceding B has equal p field torsor), not arbitrary assumption about field distribution. At χ→χ², additionally preceding S must0 because current y^p=0 forced; actual arithmetic distribution gives 1/p eligible among preceding χ fields for each fixed normalized α/other data. There are no further obstructions. Every actual constructed P has correct literal leading y shift, generation C and quotient, exact order and normalized parameters; necessity of all data from actual groups by same #1865 correspondence.
+
+## 4. Count through high-exponent interval
+
+Normalized groups distinct by actual marked bracket/α/B/S data; top shifts of x,y do not change these (p-multiple powers), and all actual embeddings counted with fixed previous quotient as earlier uniform arithmetic. Nonχ step gives p actual embedded fields per normalized group; at χ each actual previous field has exactly one S satisfying actual obstruction and p embedded fields per α choice, and S distribution uniform across p unramified twists (protected #1865 §1). In particular if a preceding B choice specified, its p actual preceding fields are exactly needed ensemble for that S distribution (over fixed earlier field); this is important for the following χ² selection.
+
+One full q-step cycle from residue2 to next residue2 (entirely in this high-exponent interval):
+ - odd nonχ residues3,5,...,q−1: q/2−1 stages, p bracket choices and p fields => p² each;
+ - even nontrivial residues4,6,...,q−2: q/2−2 stages, p fields each;
+ - trivial residue q: p B choices ×p fields;
+ - χ residue1: selects one of previous p B choices, p α choices, one S per prior field and p fields; net p relative to total trivial-depth population (selection divides p, α and fields multiply p²);
+ - χ² residue2: S=0 selection divides p, p fields, net1.
+Thus one complete q-cycle net p^[2(q/2−1)+(q/2−2)+3]=p^(3q/2−1). This works over each actual starting residue2 predecessor, no independence of selections across cycles assumed: the arithmetic twist result applies afresh to actual predecessor at each boundary. After t−1 complete cycles, one more top3 (new bracket p, fields p) reaches n_f. Hence p^((t−1)(3q/2−1)+2) exact per eligible n_s field. This proves full claim about high-exponent gap for large s and pinned A, not the count of A choices that fail at earlier n.
+
+## 5. Aggregate actual fields at cap
+
+If s<t+2 then cap impossible by #1892 trivial-top theorem. If s≥t+2, fix J≠0 and pinned A. Protected first-departure theorem gives exactly p^(n0−t)=p^[t(q−1)+3] actual fields per fixed A,J (H=1 for large s, pinned A allowed). Earlier elementary transition through n_s with every free K₂,...,K_(q−4) fixed equal J: before trivial shallow boundary κ=q−3, each of κ steps gives p actual fields with fixed chosen bracket, extra p B choices at trivial shallow boundary since large s. Thus p^(κ+1) through trivial, next χ net p by its B selection and α freedom, next χ² net1 from S selection. Total elementary multiplier p^(q−1) per such actual first departure. This is not the old unrestricted count; we have fixed every free early even K necessary for eventual cap. Forced K_(q−2)=3J at shallow χ and next χ² bracket unique. Therefore number of eligible actual n_s fields per J is p^[t(q−1)+q+2].
+
+High-exponent factor from §4, first class3 factor p (unique group, p fields), then through final trivial top from #1892 factor p^(3r+1), r=(q−4)/2. Multiply:
+ (t−1)(3q/2−1)+2+1+(3r+1)=t(3q/2−1)−1.
+Total per J at cap p^[t(q−1)+q+2+t(3q/2−1)−1]=p^[t(5q/2−2)+q+1]. Distinct J and first departure depth are actual canonical characteristic data, so exactly multiply p−1 nonzero J. This counts actual prescribed-base conditional fields at h1 absolute cap; in particular all required stage populations nonzero by explicit constructions/actual arithmetic, hence cap attained conditionally for s≥t+2. No assertion actual golden signed data occurrence or other paths. No native Lean, remote mutation; independent mathematical review before deposition.
+
+Supplementary direct exact replay `experiments/wss-h1-first-class3-continuation/high-census-direct-replay.py` 6052B, SHA256 d89782e8ed5e1ecd997204b4422b0cabcf732d9d6cac3add6a807f669232478b, Git b549145deb59745437b80b502159877b1fa3c893, consume existing the existing `module.py` in the same experiment directory. Actual ordinary Python EXIT0 p7,t2,s4,J1,K2=1: class2 actual N and α/tame power-carry candidates at every n20..27 (the full high-exponent q-cycle and final odd). B options 1 except n24 trivial giving all7, n25 selects one preceding B and B leading23 persists through n27. Every current B reduces to allowed preceding B; all actual α^m inner carry and α-fixedness validated. PASS panels8/bracket360/Jacobi1728/alpha188/assoc96/power8/top7/literal188. This checks concrete normalized group existence, including high-exponent W of exponent p³, χ B selection; chooses one bracket/α/S0 where multiple allowed, NOT absolute field arithmetic or full enumeration. Uniform count follows proof, not replay alone.
