@@ -104,6 +104,36 @@ We show all these corner values <5/6 on Amax>1/2 for x≥27/20.
 
 Hence with Amax>1/2 middle angle >π/6 since 5/6<sqrt(3)/2. Both end angles separately >π/4 for x≥sqrt(3), by original high-only opposite proof; together path sum>2π/3. For x≥27/20 original two end angles >π/6, so path sum>π/2. This completes both fullturn path bounds with arbitrary complementary high labels, without repeating the same-partner derivation and without assuming ordinary tetrahedra.
 
-In §2 the fullturn P eligibility can therefore be enlarged to any designated three literal h path slots with all other slots high. The remaining maximum proof, disjoint-slot packing, greatest-core criterion and actual witness are unchanged. For the stronger independent target region to 2π+1/500 we retain the **same-partner** P hypothesis of §1: no uniform quantitative floor for arbitrary complementary labels claimed here. Both are real extensions of #1861/#1863. The nine-cell witness qualifies either variant.
+In §2 the fullturn P eligibility can therefore be enlarged to any designated three literal h path slots with all other slots high. The remaining maximum proof, disjoint-slot packing, greatest-core criterion and actual witness are unchanged. Section 5 below also removes the same-partner restriction for the stronger independent target region to 2π+1/500. The nine-cell witness qualifies every variant.
 
 Updated exact replay records literal arbitrary-complement P eligibility by enumerating all20 triples/actual path degree signature (1,1,2,2), verifies the old/new masks as before, and adds 60000 independently generated exact rational arbitrary-complement panels, including 52480 corner checks on Amax>1/2. It checks both low-end polynomial comparisons and derivative concavity endpoint signs, along with previous actual topology and 70251 same-partner panels. Hosted actual PASS all. No claim of exhaustive numerical proof, the above symbolic inequalities are universal.
+
+
+## 5. Uniform quantitative arbitrary-complement path (strongest combined theorem)
+
+The arbitrary complementary high labels of §4 also qualify in the positive independent target box of #1863, with precisely the same constants. We prove the uniform path angle floor >2π/3+δ for x≥C0=1731/1000, δ=1/1250. Thus the extra same-partner assumption in §1 is unnecessary for ALL global criteria.
+
+Write a,b,c and the two end angles as in §4. If BOTH end raw cosines are ≤499/1000, each end angle>π/3+δ by cosine Lipschitz since 499/1000<1/2−δ. Combined path contribution already >2π/3+δ (middle nonnegative), including any generalized flat cell.
+
+Otherwise at least one end raw cosine>499/1000. Its opposite-pair frame has transverses a,b,c,x. For ANY t∈{a,b,c}, monotonicity of the raw end angles in all four transverse coshes (#1861) bounds this raw by the maximizer retaining just t and raising other transverse entries to x:
+ A(t)=x sqrt(t+1)/sqrt((2x−1)(2x²+t−1)).
+ Indeed the actual opposite endpoint/vertex swaps permute all four transverse slots transitively, and the resulting literal maximizer is symmetric one-transverse reduction as in §4. Therefore A(t)>499/1000 for each t=a,b,c. No independent assumptions on actual transverse order have been made.
+
+If x≥4, then
+ A(x/2)^2 = x²(x/2+1)/[(2x−1)(2x²+x/2−1)] ≤3/14 < (499/1000)^2
+ because x/2+1≤3x/4, 2x−1≥7x/4, and 2x²+x/2−1≥2x². The function A(t) is strictly increasing (direct derivative of its square). Hence a,b,c>x/2. By the already-proved middle raw endpoint property §4 (in each a,c separately) and monotonic decrease in b, maximum on [x/2,x]^3 attained at b=x/2 and a,c∈{x/2,x}. All four values are <3/4. For a=c=x/2, the raw numerator is (3/4)x³+x²+x/2, denominator E(x/2)=x³+(9/4)x²−1; hence 3E−4M=11x²/4−2x−3>0. For a=c=x, numerator (3/2)x³+2x²+x/2, denominator 2x³+3x²−1; difference 3E−4M=(x−3)(x+1)>0. At mixed corner a=x/2,c=x, numerator x(x+1)(x+1/2), denominator sqrt(E(x/2)E(x)); cancel (x+1) in square comparison. Since E(x)=(x+1)^2(2x−1), the exact margin polynomial is
+ 9(2x−1)(x³+9x²/4−1)−16x²(x+1/2)^2
+ =2x⁴+31x³/2−97x²/4−18x+9>0
+ for x≥4 (already 31x³/2−97x²/4−18x>0 there). Thus uniform middle raw<3/4 on this large-x subcase.
+
+If C0≤x≤4, use A(b)>499/1000. Put b0 as §4, the unique real solution A(b0)^2=1/4 when b0≥1; if b0<1, previous endpoint bound at b≥1 applies directly. Always b0<x since A(x)>1/2 for finite x. On [1,x] the exact derivative of the squared maximizer obeys
+ (A(t)^2)' = 2x²(x²−1)/[(2x−1)(2x²+t−1)^2]
+ ≥ 2x²(x−1)/[(x+1)(2x−1)^3]
+ > (x−1)/(4x(x+1)) ≥1/30.
+ Last comparison follows from 30(x−1)−4x(x+1)>0 on [17/10,4] by concavity and strictly positive endpoints. Therefore if 1≤b<b0, the mean-value theorem gives b0−b < 30·(1/4−(499/1000)^2)=2997/100000<3/100. If b≥b0 no relaxation. Section4 showed the middle raw value is <5/6 at b*=max(1,b0), for every a,c∈[1,x], by its four endpoint checks. A reduction b from b* by <3/100 increases the middle raw by
+ (x²−1)(b*−b)/sqrt(E(a)E(c)) <3/400
+ since E(a),E(c)≥4x² (each monotonic a,c≥1). Thus in bounded-x case middle raw<5/6+3/400. Both large-x and bounded-x estimates imply middle angle>π/6+δ since 5/6+3/400+δ<sqrt(3)/2 (square positive rationals). This also applies after raw clamping.
+
+The #1863 uniform opposite-pair end floors at x≥C0 are >π/4+δ each, independently of complementary labels. Thus in the remaining subcase path sum>2π/3+3δ, stronger than required. In all cases path contributes >2π/3+δ. Consequently P with ARBITRARY high complements has exactly same weight4 for the full independent target box and both prior fullturn guard classes, greatest-core monotonicity unchanged, no additional same-partner restriction. All other witnessed high/low and global comparisons of #1863 unchanged. The nine-cell witness of §3 remains a genuinely new carrier, but the new sufficient class is substantially broader than bichromatic paths.
+
+Final exact replay adds 60000 rational quantitative arbitrary-complement panels, 17318 satisfying the necessary A(a),A(b),A(c)>.499 test; checks the corresponding middle bounds with exact BigInt comparisons, the half-threshold, concavity endpoints and quantitative cosine margin. Full hosted actual PASS: literal topology9/3/χ−12/24,24,6 old masks[] new[3], 70251 same-partner panels (39051 positive numerator), 60000 arbitrary fullturn panels with 52480 corner controls, and 60000 quantitative panels (17318 active controls). The real proof above is symbolic, not inferred from finite replay. Independent symbolic audit and exact replay passed.
