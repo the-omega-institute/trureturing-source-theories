@@ -1,0 +1,17 @@
+# Exact minimal-face defect compatibility at free-span rank at least two
+
+Let $D:\mathbb Z^N\to\mathbb Z^r$ be onto, let an integer target have a nonempty real box fibre with nonnegative integer caps, and let (F,J) denote its actual free and endpoint-forced coordinates. Put $s=\operatorname{rank}_{\mathbb Q}D_F$, (c=r-s), (f=|J|), and let (d) denote the order of the integer residual target in the saturation quotient of the free lattice. Let (B\) be the maximum absolute full minor. This note complements the rank-one defect criterion: for $s\ge2,c\ge1,f=c+1$, the only restriction is $1\le d\le B$. Every such triple is attained even with unit caps. There is no need for $d\mid B$ or coprimality.
+
+**Necessity.** The torsion index (t=[\operatorname{sat}(D_F):\operatorname{im}_{\mathbb Z}D_F]\) is a multiple of (d). Pick (s) independent free columns and extend them to (r) independent columns of the onto matrix. In a unimodular basis extending a basis of the saturated free span, the corresponding full determinant is a product of the determinant of the $s\times s$ free-column block and an integral complementary determinant. The first is nonzero and divisible by (t), hence the attained full minor has absolute value at least $t\ge d$. Such a unimodular basis exists because the saturation is a primitive sublattice of the free abelian group.
+
+**Attainment.** Use horizontal coordinates $e_1,\ldots,e_s$ and vertical coordinates $v_1,\ldots,v_c$. For the actual free columns take two copies each of
+$
+a=d e_1-B e_2,\quad b=e_2,\quad e_3,\ldots,e_s.
+$
+For the (c+1) forced columns take $v_1,\ldots,v_c,e_1+v_1$. All coordinate caps are 1. Set integer target (y=e_1+$1-\lfloor B/d\rfloor$e_2+\sum_{i=3}^s e_i). Summing the vertical coordinates forces precisely the (c+1) indicated columns to vanish: take both copies of a with coefficient (1/(2d)), both copies of b with coefficient ((1+$B\bmod d$/d)/2), and both copies of each remaining horizontal column with coefficient (1/2). Every listed free coefficient lies strictly between zero and one; this is an actual relative-interior witness, not a designated but unverified mask.
+
+The free lattice is $d\mathbb Z e_1\oplus\bigoplus_{i=2}^s\mathbb Ze_i$, so the residual (y) has exact order (d). The complete matrix is onto because ((e_1+v_1)-v_1=e_1), together with free $e_2,\ldots,e_s$ and the vertical basis.
+
+Full minors are zero unless they contain either (s) free and (c) forced columns, or (s-1) free and all (c+1) forced. Duplicated copies may not both appear in a nonzero minor. In the first case the horizontal determinant has absolute value (d), and the vertical determinant of any (c) forced columns is 0 or 1; hence full minors are 0 or $\pm d$. In the second case, subtract (v_1) from the last forced column so the additional horizontal column is (e_1). The horizontal determinant equals, up to sign, that of (s-1) free types together with (e_1). Nonzero choices must contain $e_3,\ldots,e_s$, and either (a) or (b); these determinants have absolute values (B) and 1 respectively. There are no other possibilities. Since $B\ge d$, the maximum full minor is exactly (B). This includes (d=B=1) and (s=2). For example, (d=4,B=6,s=2,c=1,f=2) is attained, whereas the same (d,B,c,f) is impossible in rank-one free span.
+
+This is an exact intrinsic integer-matrix theorem using actual free coordinates and the same signed minimal-face period. It does not assert a defect-preserving transfer to literal categorical owner maps, nor characterize the full feasible-scale spectrum of every such matrix.
