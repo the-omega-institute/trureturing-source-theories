@@ -1,0 +1,51 @@
+# Complete one-absent-middle-floor connected strict-four closure, with optional positive floor
+
+Actual rank-two PSD no-positive-price-zero recovery data with exactly five normalized proportional Gram classes, arbitrary original lock multiplicities, arbitrary Schmidt deficiencies, and no antipodal aggregate features. Suppose a true all-strict four-class contact S, omitted e, connected e-contact intersection graph. Exactly one absent e,S pair moment (necessarily interior S by endpoint pivot), and at most one additional positively co-supported floor e,S. Then ordinary CP-rank equals rank. Together with prior exact all-deficiency triple-only, floor-four, all-strict and disconnected/sole-positive-floor closures, this proves the ENTIRE NO-ANTIPODAL five-class rank-two PSD nozero region, any t and integer data, without ordinary-proportional restrictions. Antipodal five-class multi-deficient remains separate; no general RT claim, no native/remote.
+
+Actual suppliers #1524/#1552/#1562 and preceding proof `RT_FIVE_CLASS_CONNECTED_SINGLE_POSITIVE_FLOOR.md` for rankS≤2 nonnegative row-cone reduction, connected global gauge synchronization even positive floors, and exact incident-floor inventory. For hypothetical gap rank full=rankS=3, scaled S Brownian A_S with strictly increasing Q1<Q2<Q3<Q4, d_i∈(0,1], D_i=(1−d_i)Q_i. Unique kernel x alternating strict signs on its consecutive extended run, zero outside. As actual full geometric feature kernel contains the functional perpendicular to omitted vector, x is its restriction after positive scaling. In particular any e-floor label i has x_i≠0, since collinearity with omitted feature and negative dot would imply antipodal. Neighboring nonzero x have opposite sign; labels separated by two positions have same sign whenever both nonzero (run contiguous).
+
+By mirrored order and positive reciprocal gauge congruence, assume absent floor label i=2 in S order (other interior i=3 mirror; details below). Let Q_e=g_e² by connected common gauge, ordering relative S may differ from representative price only across absent pair (no actual h constraint on absent pair). On strict e-S edges A_{ej}=min(Q_e,Q_j), on absent e2 entry0. On optional positive floor e,j, h_e=h_j in normalized gauge (uniform member W for floor classes) and actual floor upper ⇒ A_ej=min(Q_e,Q_j)−Δ with Δ≥0, actual entry strictly positive. In all cases Q_e order relative STRICT edges agrees with price order; any class k with strict e,k and k<j in S order has Q_k<Q_e if h_e=h_j (actual member h intervals strictly decreasing along S, so by synchronization e,k strict orientation forces e after k). Likewise k>j gives Q_e<Q_k. Ties on positive floor or absent edge allowed. This justifies placement restrictions used below and does not assume physical aggregate source caps.
+
+The Brownian baseline e-row b_e on S has entries min(Q_e,Q_i). Actual row equals baseline with full deficit min(Q_e,Q2) at absent index2, and optional Δ at j. Since x extended by zero e is global kernel,
+ b_e·x=min(Q_e,Q2)x2 + optional Δ x_j.
+If Q_e lies between consecutive S indices l,r, baseline row interpolates B_l,B_r with θ=(Q_e−Q_l)/(Q_r−Q_l)∈[0,1], hence b_e·x=(1−θ)D_l x_l+θ D_r x_r. If e below all Q, b_e·x=Q_e Σ x_i=Q_e(1−d1)x1 by first S row. Above all, b_e·x=Σ Q_i x_i=D4 x4. First and last S row differences yield exact
+ (Q1−d1 Q2)x1−D2 x2=0,
+ D3 x3+(d4 Q4−Q3)x4=0.
+
+## 1. Single absent floor with no other floor
+
+If Q_e is extreme among all five, pivot e itself is nonnegative: for e minimum, any two nonzero incident strict edges have subtraction Q_e/d_e≤min(Q_j,Q_k) by PSD strict pair to lower other label; if e maximum, subtraction Q_j Q_k/(d_e Q_e)≤min(Q_j,Q_k) by PSD to higher other label. Any pair involving absent2 has zero subtraction. Nonnegative residual PSD rank2 proves CP equality by acute-sector factor, as in prior pivot.
+
+Else Q_e inside S range. If interpolation interval touches absent i=2, its neighbor kernel coefficient is opposite sign or zero. Divide orthogonality by x2≠0: min(Q_e,Q2)≤ interpolation weight at2 times D2, impossible because d2>0 and weight at2 times Q2≤min(Q_e,Q2) (left endpoint weight≤1, right endpoint weight θ≤Q_e/Q2). If Q_e ties Q2 use interval endpoint, same.
+
+Remaining interval Q3<Q_e<Q4. Last row difference gives b_e·x=(Q_e−d4 Q4)x4. Strict e,4 PSD yields Q_e≤d_e d4 Q4≤d4 Q4. Since x4 same sign as x2 or zero, equation Q2 x2=(Q_e−d4Q4)x4 impossible. This closes single absent.
+
+## 2. Optional positive floor at first S label j=1
+
+Here h_e=h1, so strict e,3 forces Q_e<Q3. x1,x2 nonzero and opposite signs. Put r=−x2/x1>0. First row difference D2 r=d1 Q2−Q1. If d2<1, PSD strict pair1,2 d1d2 Q2≥Q1 yields r≥d1. If d2=1, row equation d1Q2=Q1 gives equality of adjacent PSD Cauchy, so columns1,2 proportional, unique S kernel supported on 1,2 and first row implies r=d1. Thus r≥d1 in every case, no ordinary prop restriction.
+
+If Q_e≤Q1, baseline row formula yields Δ=Q_e[(1−d1)+r]≥Q_e, contradicting strictly positive floor value min(Q_e,Q1)−Δ. If Q1≤Q_e≤Q2, let θ=(Q_e−Q1)/(Q2−Q1). Orthogonality gives Δ=(1−θ)D1−θ D2 r+Q_e r=Q1−d1 Q_e+Q_e r≥Q1, again impossible. If Q2≤Q_e<Q3, baseline interpolation between2,3 has b_e·x/x2≤D2 (x3/x2≤0). Orthogonality then Q2−Δ/r≤D2, so Δ≥d2 Q2 r≥d1d2 Q2≥Q1. All Q positions covered. Thus positive floor j1 impossible.
+
+## 3. Optional positive floor at last S label j=4
+
+Here h_e=h4 forces Q_e>Q3 (strict e,3). x2/x4>0 (both nonzero, distance2). If Q_e≥Q4, orthogonality D4 x4=Q2 x2+Δ x4 gives A_e4=Q4−Δ=d4Q4+Q2 x2/x4. If Q3<Q_e≤Q4, last row difference gives (Q_e−d4Q4)x4=Q2 x2+Δ x4, hence A_e4=Q_e−Δ=d4Q4+Q2 x2/x4 again. Therefore A_e4>d4Q4>0. PSD floor pair implies A_e4²≤(d4Q4)(d_eQ_e), so A_e4<d_e Q_e. Full pivot e nonnegative: only nonzero strict e edges to S labels1,3, both Q smaller than Q_e; their Schur subtraction Q1Q3/(d_eQ_e)≤Q1 by strict PSD pair3,e. For pair k,4 with k=1 or3, subtraction Q_k A_e4/(d_e Q_e)≤Q_k=A_k4. Every pair involving absent2 subtracts zero. Residual PSD rank2 nonnegative, gives rank CP equality.
+
+## 4. Optional positive floor at other middle S label j=3
+
+Use actual geometric atom structure instead of interpolation. Choose omitted feature v_e along positive horizontal axis e_0. Transverse signs of S match x up to global reversal and positive scales; set x2>0, x3<0. Both e2 absent and e3 positive floor have axial projection strictly negative (dot v_e=-δ). An actual e3 co-support atom exists. Prior floor-four closure means cannot be four; no-antipodal/nozero means exactly triple. Cannot contain absent2. Only possible third is4: label1 has same transverse sign as3 or zero by alternating contiguous run, cannot balance nonzero negative transverse. Thus e,3,4 is true positive triple, x4>0. True floor pair e3 gives equal projections onto4 and both gains strictly below1; hence v4 axial strictly negative. The strictly positive S-only four contact now requires v1 axial strictly positive to offset three negative axial vectors. Thus v_e·v1>0, strict active pair, genuine co-support.
+
+Any actual e1 atom cannot contain3: that would include floor e3 and either four (already impossible) or triple whose third gain to e strictly negative, contradicted positive axial v1. Cannot contain absent2. Hence only support e,1,4, necessarily a positive triple. Its transverse balance implies x1<0 (if zero cannot cancel x4>0). Thus precisely two e-containing triple supports e34 and e14, each contributes one positive rank-one term. This fact was not assumed from incidence; derived actual atom requirements.
+
+Normalize every S-only amplitude by absolute transverse feature magnitude, positive scaling. Transverse signs now −,+,−,+, giving α2+α4=α1+α3. Let axial projection per absolute transverse magnitude be p2,p4 for positive transverse labels, n1,n3 for negative. Actual e-containing triples require P41=p4+n1<0, P43=p4+n3<0. Also P23=p2+n3<0 because both v2,v3 axial strictly negative. A true positive S-only four balance requires P21=p2+n1>0: if all four pair resultants nonpositive, every transverse-balanced vector decomposes into nonnegative pair flows (2×2 transportation) and only possible zero pair21 cannot balance all4. Thus P21>0. For any S-only factor exact axial/transverse solve:
+ α2=a α3+b α4, α1=(a−1) α3+(b+1) α4,
+ a=(n1−n3)/(p2+n1)>1 from P23<0,
+ b=−(p4+n1)/(p2+n1)>0 from P41<0.
+Cross moment block rows12/cols34 equals E times PSD moment on34, E=[[a−1,b+1],[a,b]] has determinant −a−b<0. Hence cross determinant≤0, and sign unchanged by positive scaling back to Brownian A_S.
+
+But actual S-only A cross block rows12/cols34 obtained by subtracting the two e-triple projections on14 and34. Only positive contribution h14 on entry14 changes cross block (34 internal to columns). Thus it is [[Q1,Q1−h14],[Q2,Q2]], determinant Q2 h14>0. Contradiction. This requires no strict Markov on e-floor triple and no deficiency restrictions.
+
+## 5. Mirroring and conclusion
+
+If absent label i=3 in S order, reverse entire price order (all representative prices replaced for analysis by reciprocals, actual strict gauge ratio g replaced by 1/g); at scaled Gram level use positive diagonal rescaling by 1/Q_j on every coordinate, so old min kernel divided by Q_i Q_j is min(1/Q_i,1/Q_j), and d_j unchanged, floor entries still deficit≤new min; Q order reversed. Strict/positive-floor/absent status unchanged, actual h order direction reversed by reciprocal values, positive floor tie preserved for placement claims. Actual feature signs and co-support unaffected by positive rescaling (reciprocal-price is only relabel/gauge algebra, no change to physical source caps). New absent index2, all preceding cases apply.
+
+Therefore a CP gap impossible in the last connected mixed-floor branch. Combining prior no-antipodal triangle-only, floor-four, all-strict, disconnected omitted and only-positive-floor closures plus exact incident inventory, every actual rank2 PSD nozero row with exactly FIVE normalized proportional classes and no antipodal aggregate features has ordinary CP-rank=rank, arbitrary integer branch/reference, all t, arbitrary deficiency and original raw locks. This is a complete regional closure, not a statement for antipodal five-class or ≥6 classes, nor any higher-rank/unrestricted RT.
