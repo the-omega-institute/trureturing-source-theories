@@ -107,7 +107,7 @@ Equal-share allocation strict throughout independent box: at most two lows per c
 
 Outside prior #1880 complete local mask criterion for EVERY partition: each low appears only once per cell, cannot be high by old witness criterion (no repeated slot witness); with both excluded neither has singleton guard because always co-occur. Even if another historical criterion proved same carrier, new theorem adds genuine no-singleton guard class outside immediate prior weighted core. No claim about all other prior sufficient conditions.
 
-Standalone exact hosted replay `experiments/cfmp-mixed-low-guard-ordinary/replay.js` reconstructs true topology/ends/corners, literal high graft/low guard slots, strict whole independent target allocation, no valid prior mask, all40 positive polynomial coefficients. Actual hosted PASS: tets16, deg48/36/6/6, χ−24, grafts4/4, adjacent guards6/6, singleton0/0/0/0, coefficient minimum449190324. Symbolic proof universal, not a finite simulation. Independent full mathematical and exact replay review passed.
+Standalone exact hosted replay `experiments/cfmp-mixed-low-guard-ordinary/replay.js` reconstructs true topology/ends/corners, literal high graft/low guard slots, strict whole independent target allocation, no valid prior mask, all40 positive polynomial coefficients. Actual hosted PASS: tets16, deg48/36/6/6, χ−24, grafts4/4, adjacent guards6/6, singleton0/0/0/0, coefficient minimum449190324. Symbolic proof universal, not a finite simulation. Independent mathematical audit and exact replay passed.
 
 
 ## 6. Stronger double/triple-low weighted guard theorem, same full independent cone target box
@@ -169,4 +169,67 @@ Actual rederived edge/end DSU on literal156 edge slots and312 endpoints yields e
 
 Exact strict whole independent cone target allocation checked at each of104 literal corners by positive integer cross multiplication of equal-share budgets (τ/π < 3001/1500), all angle sums strict even at star's three-low corner. Hence criterion genuinely realizes this mixed guard topology; all prior weighted singleton-based criteria including #1880 fail any partition since each low occurs only once per cell and cannot be high, and no low has any singleton guard when all excluded. No claim that another unrelated historical sufficient test fails. Literal data present only in this manuscript and its standalone exact replay, no metric assumed.
 
-Final updated replay retains prior16 exact checks and expands all eight new symbolic Q_T polynomials by exact BigInt convolution, checks Taylor and high comparisons, reconstructs both actual negative-Euler links of mixed26, literal all guard counts and entire strict target box, old mask exclusion. Hosted actual PASS: degrees78/36/6/6/10/10/10, link records[94,11,-36],[10,3,-2], high grafts4/4, D6/6 on two lows, T10/10/10 on three, all44 new coefficient positives minimum12012500000. Prior40 coefficient checks and zero singleton carrier16 remain intact. These are exact controls; all-real geometric theorem above is not a finite length sample. Independent full mathematical and exact replay review passed.
+Final updated replay retains prior16 exact checks and expands all eight new symbolic Q_T polynomials by exact BigInt convolution, checks Taylor and high comparisons, reconstructs both actual negative-Euler links of mixed26, literal all guard counts and entire strict target box, old mask exclusion. Hosted actual PASS: degrees78/36/6/6/10/10/10, link records[94,11,-36],[10,3,-2], high grafts4/4, D6/6 on two lows, T10/10/10 on three, all44 new coefficient positives minimum12012500000. Prior40 coefficient checks and zero singleton carrier16 remain intact. These are exact controls; all-real geometric theorem above is not a finite length sample. Independent mathematical audit and exact replay passed.
+
+
+## 8. Opposite slot unrestricted: maximal low guards depend only on transverse low pattern
+
+The entire weighted criterion §6 has a further exact strengthening. In every guard the OPPOSITE edge of the designated target may have ANY owner (high or low, same or different label). Type D now means at most one LOW TRANSVERSE slot, other three transverses high; type T exactly two LOW TRANSVERSE slots, adjacent to each other (equivalently those two plus the target form a triangle or star), other two transverses high. Opposite arbitrary throughout, and designated incidences still counted only once. Same required 7D_e+6T_e≥42 and target range. This strictly includes previous sections and permits up to four literal low slots at some guarded cells. It needs no new local numerical inequality: the actual raw cosine strictly decreases in the opposite cosh o, so ALL upper estimates in §§4,6 used only o≥1 and replaced it by1, never any high bound on o. The maximal-low bound is still valid for any other low transverses since cosh≤r, even if some labels repeat. In particular no issue when opposite slot also low or itself maximal. The final global product-bound noflat proof only after all caps is unchanged. There is no claim about targets with three or four low transverse slots, or two low transverse slots which are opposite rather than adjacent, for which the endpoint comparisons may fail.
+
+New actual carrier outside even the earlier adjacent-weighted criterion: a second literal 16-tet orientation/owner pattern with rows
+```
+[0,0,1,1,1,0]
+[0,0,1,1,1,0]
+[0,0,1,1,1,0]
+[0,0,1,1,1,0]
+[1,1,0,0,0,1]
+[1,1,0,0,0,1]
+[1,1,0,0,0,1]
+[1,1,0,0,0,1]
+[0,1,1,0,1,0]
+[0,1,1,0,1,0]
+[2,0,0,3,0,1]
+[2,1,1,3,1,0]
+[2,3,0,1,0,1]
+[2,1,1,0,0,3]
+[2,3,1,0,1,1]
+[2,1,0,1,1,3]
+```
+Face map records:
+```
+[7,3,6,3,[0,2,1,3]]
+[5,3,4,3,[1,0,2,3]]
+[14,2,11,2,[1,0,2,3]]
+[15,0,11,1,[1,2,3,0]]
+[15,3,14,3,[1,0,2,3]]
+[13,3,12,3,[1,0,2,3]]
+[15,1,3,2,[1,2,3,0]]
+[14,0,0,2,[2,3,1,0]]
+[13,1,2,2,[3,2,0,1]]
+[12,0,2,0,[0,1,3,2]]
+[9,2,8,1,[2,3,1,0]]
+[9,1,3,1,[3,1,2,0]]
+[8,2,0,0,[2,1,0,3]]
+[3,0,1,1,[1,0,2,3]]
+[2,1,1,0,[1,0,2,3]]
+[1,2,0,1,[0,2,1,3]]
+[3,3,2,3,[1,0,2,3]]
+[1,3,0,3,[1,0,2,3]]
+[9,3,8,0,[1,2,3,0]]
+[9,0,7,2,[2,0,3,1]]
+[8,3,5,1,[0,3,2,1]]
+[7,1,4,2,[0,2,1,3]]
+[7,0,5,2,[2,1,0,3]]
+[6,2,5,0,[2,1,0,3]]
+[6,1,4,1,[2,1,0,3]]
+[6,0,4,0,[0,2,1,3]]
+[14,1,10,0,[2,0,3,1]]
+[12,1,11,0,[2,0,3,1]]
+[13,0,10,1,[1,2,3,0]]
+[12,2,10,2,[1,0,2,3]]
+[15,2,10,3,[0,1,3,2]]
+[13,2,11,3,[0,1,3,2]]
+```
+Actual exact replay derives four owners degrees40,44,6,6, connected dual, one vertex link χ−24, unreversed edges, all32 maps odd. Four literal triangle grafts at each high. Every low2/3 incidence lies in one of six cells10..15 with precisely TWO distinct lows. In cells10,11 the low pair is OPPOSITE; in remaining four it is adjacent. Hence prior §6 adjacency-restricted guard condition gives exactly4 D incidences per low, no T, total28<42; the low labels cannot instead be highs (once per cell, no triangular graft). Under new opposite-free D condition all six incidences per low qualify (two with zero low transverse, four with one), total42, so valid. Strict whole positive independent target allocation verified exactly through all64 corner budgets, min degree6. This is not a new metric assumption or another copy of the adjacent-only witness: literal opposite low pair formerly unavailable in guards, now covered by provably opposite-independent bound. As before, both low labels once per cell and always paired, no singleton guard, previous weighted-mask high/low criterion cannot certify any partition. No claim other unrelated prior methods fail.
+
+Final companion now checks all three actual carriers, retaining prior polynomial and threshold assertions unchanged; new actual exact replay PASS oppositeFreeTets16, deg40/44/6/6, χ−24, high graft4/4, prior D4/4, new D6/6, two opposite-low cells. This final strengthening only changes which literal low slots are permitted in already-proved guard estimates. Independent mathematical audit and exact replay passed.
