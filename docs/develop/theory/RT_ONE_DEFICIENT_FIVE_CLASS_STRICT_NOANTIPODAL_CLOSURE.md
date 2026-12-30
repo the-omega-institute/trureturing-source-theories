@@ -1,0 +1,48 @@
+# One-deficient five-class ALL-STRICT NO-ANTIPODAL closure, exact pentagon obstruction
+
+Further actual all-loss region beyond five full classes. Five distinct normalized proportional classes of original positive-priced labels, rank2 PSD geometric slack, no raw positive-price zero; exactly one deficient class D (necessarily singleton), other four full; all CROSS CLASS blocks strict (some original active per distinct pair, hence class aggregate C'>t), NO antipodal pair among class-aggregated features. Then ordinary CP-rank(L)=rank(L), all t∈(0,1), arbitrary original W locks and genuine integer branches/reference. This is a completed restricted class with one deficiency; does not claim floor-containing or antipodal deficient rows. Preceding aggregate feature obstruction proves any hypothetical CP gap has rank2 and all nonzero aggregate features, so no hidden aggregate assumptions needed here. Written + exact replay, no remote/native.
+
+Actual #1524/#1552/#1562, previous full proportional class all-loss extension: using exact weighted feature aggregate v_I=Σ α_i w_i, class ξ moment H (now one diag d_D<1, all others1), preserves CP-rank, aggregate balance weighted by B_I, H rank≤3. All classes strict separated in original W, co-contact mandatory, exact class ratio H_IJ=g_I/g_J in increasing representative W within a true atom, so raw normalized Markov H_IL=H_IJ H_JL on every co-supported ordered triple (regardless d_J). Ordered class consecutive dot cut via weighted h mean proved prior. No actual physical quotient assumed. True contact at most4 classes, no pair support by no antipodal, no singleton by nonzero. Every pair must co-support.
+
+## 1. Ordinary proportional columns and strict-four Schur constraints
+
+First rule out a CP gap with any two ordinarily proportional normalized H columns. Since full diag1 classes distinct, such pair must be D and a full A with ξ_D=√d_D ξ_A pointwise. All strict class blocks require any third J co-support D, hence also A. Suppose price order D<A. Strict Markov on triple J,D,A or D,J,A would give respectively H_JA=d_D H_JA (if J below D), or √d_D=√d_D H_AJ² (if between), impossible since positive H and full distinct H_AJ<1. Thus D,A two lowest prices (reverse symmetric).
+
+In every contact with D,A,J above them, aggregate gain C'_{DJ}=t h_D mean_α(1/h_J), C'_{AJ}=t mean_α(h_A) mean_α(1/h_J). Ratio λ=h_D/mean_α(h_A) fixed across J because h_D=g_D/√W_D, h_A member values=g_A/√W_i, and g_D/g_A=H_DA=√d_D fixed. λ>1 because D,A strict cross block, h_D≥every h_A and at least one strict inequality. Reverse order D,A highest similarly ratio mean(1/h_D)/mean(1/h_A)>1 fixed. Consequently (v_D−λ v_A)·v_J=λ−1>0 for all three outside features. If two differ, they span R² (distinct points on line not through origin). Merge D,A ordinary proportional aggregate amplitudes (positive fixed ratio), preserving rank/CP-rank and balance with their weighted-sum feature (not physical quotient). Four-coordinate factor law has rank≤2 because outside span2, so ordinary CP equality. If all outside identical nonzero, their positive mutual pair mandatory co-support needs D,A to balance, gives exactly4 with D,A extreme ordered and outside consecutive positive contradiction. Thus any hypothetical gap has all ORDINARY pair correlations H_ij/√(d_i d_j)<1.
+
+Any strict4 contact must contain D (otherwise Brownian SPD rank4). By previous Schur theorem: scale H on that contact by diag(g_i), giving min(Q_i,Q_j) offdiag with Q_i=g_i² strictly increasing (strict K<1), diag Q_i except D diag d_D Q_D. Three full others SPD, rank≤3 implies D zero Schur residual. If D extreme, pointwise true coordinate proportional to its adjacent full label, case excluded above. If D interior with immediate neighbors L,R in contact price order, exact Brownian conditional interpolation gives positive coefficients c_L,c_R and pointwise relation
+ g_D ξ_D=c_L g_L ξ_L+c_R g_R ξ_R,
+c_L=(Q_R−Q_D)/(Q_R−Q_L), c_R=(Q_D−Q_L)/(Q_R−Q_L).
+Hence EVERY actual true support contains D iff it contains at least one of L,R. Since rank H=3 (three full SPD), nullspace equals the two coordinate rows of class weighted features B_i v_i. The displayed relation is a nonzero kernel vector supported precisely on D,L,R, with D sign positive and L,R negative. Therefore the TWO other aggregate features (complement of D,L,R among five, including the fifth outside the chosen four) are collinear: they both annihilate the same nonzero functional. Neither zero, and no antipodal, so same ray. D transverse determinant sign relative to that common axis is strict opposite to both neighbors (positive scales preserve signs). These are necessary exact support restrictions for every interior-D strict4.
+
+## 2. Exact finite contact reduction
+
+Use exact projective-axis partition and U=d+2 angular grid proof from full-loss five-label theorem. No-antipodal means all labels on same axis same orientation; no pair supports. Candidate triples determinant-positive balance, consecutive nonpositive dot. Candidate fours positive-balance triple coverage of all four coordinates, consecutive nonpositive dots, D interior, complement of {D,L,R} same axis with D transverse sign opposite L,R. All strict. Record necessary global support implications from §1 on each candidate four. In searching required all ten pair coverage, every chosen pair of candidate supports must obey both implications, wherever applicable. A true law's set of supports satisfies these conditions.
+
+Strict triples with FULL middle have unit normalized Markov equality on ordinary correlation Gram (K scaled to unit diag), since raw H_IL=H_IJ H_JL and d_J=1. Other middle D not assumed unit Markov. All ordinary correlations strictly <1 from §1, so full-middle strict triples independent, and exact plane/projector rank pruning from five-class previous proof applies to accumulated full-middle triples (including subtriples of each true four). Rank≤3. No rank pruning based on deficient middle equality in unit Gram. Complete DFS covers all pairs, adding support compatibility and rank tests; no false exclusions.
+
+Untouched exact hosted replay experiments/rt-one-deficient-five-class-strict/contact-reduction.js 4437B verifies 4500 axis/sign panels, 33010 angular+deficient panels after preliminary geometric coverage, 324 union candidates, 204 rank/support-compatible survivors. EXACT all candidate lists asserted, four types:
+- 24 panels D=2 with candidates 012,024,123,234,0234,0124 (every support includes D).
+- 60 each D=1,2,3 with ONLY five triples 012,014,034,123,234.
+No other lists. Price order fixed 0<1<2<3<4 since all strict. These complete potential support lists, not one chosen cover, constrain actual law.
+
+## 3. First type contradiction
+
+Every actual contact contains D; all pairs required strict co-support. Effective class gauge ratios relative D fixed by H_ID or H_DI (from strict block); choose reference gauge g_D and recover positive g_i consistently for each class. Because every actual pair co-supports together with D, their ratio must be H_ij=g_i/g_j for increasing price i<j. Thus ALL offdiagonals globally scaled by g give Brownian min(g_i²,g_j²) with strict increasing g (distinct normalized classes H<1). All diagonals full Brownian except single D decrement (1−d_D)g_D². Base SPD rank5 minus rank-one perturbation has rank≥4, contradict max rank3. No true support can realize first type.
+
+## 4. Exact cyclic pentagon contact impossibility (raw normalized, any d_i≤1)
+
+In remaining three types, all five triple supports mandatory: unique strict pair02 forces012; 14 forces014; 03 forces034; 13 forces123; 24 forces234. These are cyclic triples R_i={i,i+1,i+2} mod5. They are noncollinear positive balance triples from determinant filter. Let original class weighted features u_i=B_i v_i, so ξ_i balance Σ ξ_i u_i=0 and H=Σ ξ ξ^T. Orient the feature plane so all cyclic adjacent determinants Δ_i=det(u_i,u_{i+1})>0. This common sign follows every cyclic triple has positive balance (three cyclic determinants same sign), and successive triples share adjacent pair. Every cyclic skip determinant det(u_i,u_{i+2}) negative; write −E_i, E_i>0. Each R_i unique positive circuit ray has coefficients Δ_{i+1}, E_i, Δ_i at positions i,i+1,i+2 (2D determinant dependence). Thus each support law reduces to one term λ_i r_i r_i^T, λ_i>0. No other supports.
+
+Consider R3={3,4,0} with price order0<3<4. Strict raw Markov H04=H03 H34, even if middle deficient (raw diagonal d does not enter). Exact support contributions:
+ H03=λ3 Δ3 Δ4 (unique R3);
+ H34=λ3 Δ4 E3 + λ2 E2 Δ2;
+ H04=λ3 Δ3 E3 + λ4 Δ0 E4 (both positive).
+Divide Markov by λ3 Δ3 E3>0:
+ 1+ λ4 Δ0 E4/(λ3 Δ3 E3)
+   = λ3 Δ4² + λ2 E2² (Δ4 Δ2/(E3 E2)).
+But exact planar Plücker relation on cyclic labels 2,3,4,0 states
+ Δ2 Δ4−E2 E3+E0 Δ3=0,
+since det(2,0)=+E0 and det(3,4)=Δ3. So ratio Δ4 Δ2/(E3 E2)<1. Right side strictly less than λ3 Δ4²+λ2 E2² ≤ H33=d_3≤1 (these are exactly R3/R2 diagonal contributions, plus nonnegative other). Left strictly greater than1. Contradiction! This cyclic pentagon obstruction needs neither which label deficient nor price cap; only the five actual positive triple rays and raw Markov on R3. No angular approximations.
+
+Therefore every surviving candidate type impossible under hypothetical gap. One-deficient all-strict no-antipodal five classes have ordinary CP equality. Scope excludes floor-containing deficient rows and antipodal deficient case; no claim of full five-class all-Schmidt equality yet. No compiler/remote. Separate exact rational companion verifies determinant relation and moment algebra on synthetic positive cyclic circuits (algebraic identity checks, not actual optimization realization).
