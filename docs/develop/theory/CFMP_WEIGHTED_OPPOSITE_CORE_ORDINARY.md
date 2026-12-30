@@ -1,0 +1,40 @@
+# Opposite-pair high witnesses: refinement of the weighted high-core criterion
+
+This is a direct extension of CFMP_WEIGHTED_TRIPLE_CYCLE_CORE_ORDINARY.md (same actual positive-cosh source, strict fullturn allocation, actual topology and Luo–Yang existence/ordinary uniqueness). It adds a third high witness shape, weaker than any triple or cycle. Low guards and all arbitrary remaining cell conditions are unchanged. It yields a new literal min-six 40-cell carrier where one high has no triple and no cycle witnesses, so the preceding weighted candidate set is empty. This is a scoped sufficient theorem, not unrestricted CFMP.
+
+## 1. Exact local opposite-pair bound at maximal high
+
+In an actual tetrahedron suppose the two opposite edges share high owner h of cosh x>1, and all four transverse owners are high. Let x be maximal high cosh. In the actual raw target frame r=o=x, all four transverse coshes a,b,c,d lie in (1,x]. For derivative of raw cosine with respect to a, prior exact calculation gives sign of
+  (x²−1)[b(1−d²)+xc+adc+xa+x²d].
+This bracket is positive: b≤x and d≤x imply x²d−bd²≥x d(x−d)≥0, and the residual b+xc+adc+xa>0. Thus strictly increasing in a, and symmetrically in each transverse (actual endpoint and opposite-vertex swaps). Maximize all four at x. The all-equal frame's raw cosine is x/(2x−1) by direct numerator/denominator substitution. Both h target edges separately obey the same bound (interchange opposite endpoints). This is raw, so no ordinary chart assumption; if the cell were flat, both angle bounds still hold after clamping, ruling out any incompatible zero or π pair as appropriate.
+
+For x≥√3, x/(2x−1)<1/√2, hence each h angle>π/4: the two literal opposite h incidences contribute >π/2. For x≥27/20, x/(2x−1)≤27/34<√3/2, each h angle>π/6, opposite pair sum>π/3. All complementary labels may differ, as long as high. The same exact inequalities as the four-cycle theorem apply.
+
+## 2. Extended weighted high maximum theorem
+
+High witness per distinct actual cell may be one of:
+T: true triangle OR true star of three h edges, arbitrary complementary labels.
+C: true four-cycle of four h edges, both complementary diagonal labels high.
+O: true opposite pair of two h edges, all four transverse labels high.
+
+For a fixed h choose at most one of these shapes in each actual cell. At each high require weighted sum≥12 with weights (T,C,O)=(4,6,3), and each low at least six distinct singleton guards. Then unique genuine ordinary fullturn geometry exists. At max high X≥√3, if max low Z≤2X²−3 (or absent), every chosen witness contributes > its weight times π/6, by prior coupled arbitrary T proof, prior high-only C bound, and §1. Twelve weight therefore exceeds2π, contradiction. This gives Z>2X²−3, and the previous exact coupled guard proof excludes X≥√3; highs cap<√3, all lows cap≤3. Global actual product obstruction excludes every flat. Alternatively weights (3,4,2) threshold12 and five singleton guards use maximal high X≥27/20 and Z≤5X²−6, same prior coupled four-plus-five proof; all high cap<27/20, all low≤3.
+
+This includes the earlier weighted triangle/cycle rule (ignore O; weights4,6 equivalent to2,3 in six-guard case). Additional example shape combinations include four distinct high-only opposite-pair cells per high in the six-guard class (eight literal incidences), two opposite cells and one cycle, or one opposite plus three triangle/star cells. No assumption about unspecified cells, relative owner order, repeated complementary labels, or independent angle choices. All actual shape weights lower-bound distinct literal contributions exactly.
+
+## 3. Greatest high core remains exact
+
+Extend W_h(H) from the earlier weighted theorem by adding the O option, active precisely when h is the repeated owner of an actual opposite pair and its other four slot owners lie in H. Choose the maximum available weight in each distinct cell for h, never sum within one cell. All cycle and opposite options monotone in H; T independent. Therefore the identical finite deletion proof applies: starting with all owners, remove owners below weighted threshold, repeat until stable H*. Every possible qualifying high set survives and is contained in H*. Singleton guards of still-low owners remain available when high set enlarged. Thus there exists ANY partition satisfying this sufficient criterion iff H* passes guard test; not a necessary geometric criterion. No length, order or arbitrary partition enumeration required.
+
+## 4. Literal new 40-cell carrier where previous weighted high core is empty
+
+Take the two CLOSED primitive groups used in the previous 40-cell carrier (the original 10-cell singleton group from seed mask32 and 30-cell mixed group mask609; all literal row/face arrays included in the standalone replay). Unlike previous carrier, KEEP original nominal A/B labels of both groups, no mirror, and use new lows for mixed group, actual split low labels derived. Across the common high-only scaffold face records0 and2 in sheet0, swap the targets of the corresponding face pairs between the two groups, keeping the original literal odd vertex permutations and all face indices; all other face records unchanged. There are four changed face pairs total. No additional mono-port graft cells, no geometric metric assumed.
+
+The replay reconstructs these pairings directly and checks actual edge/corner quotients. Exactly one root per nominal label, five actual edge roots, exactly ten actual endpoint roots, two per edge without reversal. Every face paired once by odd permutation, one connected closed orientable vertex link with Euler −70, actual40 tetrahedra. Actual degrees [116,94,6,12,12], min6, six mixed cells with two distinct low labels. All160 literal corner allocations strict by exact positive integer cross-multiplication.
+
+Both highs have ZERO actual triangle/star witness cells anywhere. High A has eight high-only four-cycle cells, high B ZERO such cells. Each high has exactly16 high-only opposite-pair witness cells (each actual cell counted once, even if several qualifying pairs). Every low six singleton guards. Thus under previous triangle/cycle core the high B fails, removing it disables A's four-cycle complementary slot condition, and stable high set EMPTY; no qualifying prior partition. Adding the new opposite option gives stable H*={A,B} under either weighted class, so ordinary geometry follows. This is directly checked against all32 candidate partitions: previous weights (4,6,0), threshold12/guards6 admit none, new (4,6,3)/12 guards6 and (3,4,2)/12 guards5 each uniquely admit mask3. No earlier historical sufficient criterion universally claimed to fail, just the exact preceding mixed triple/cycle core.
+
+Standalone exact replay replay.js reconstructs literal seeds, actual face swaps, owner roots/end classes, corner strict allocation, all witness counts, and finite core comparison. Hosted ACTUAL PASS: degrees116,94,6,12,12; cycle8,0; opposite16,16; triple0,0; guards6,6,6; mixed6; old H* empty, both new H* [0,1] uniquely valid. The real proof covers arbitrary lengths; exact replay is literal topology verification. No native analytic theorem.
+
+## 5. Disjoint-slot packing refinement
+
+The one-shape-per-cell rule can be replaced by the maximum total weight over collections of active local witness shapes with pairwise disjoint subsets of the six literal edge slots belonging to the owner. Each lower bound concerns only its designated incidences, so disjointness permits summing without double-counting. All eligibility predicates are monotone in the high set, hence the maximal disjoint-packing weight in any cell is monotone as well. The same greatest-core deletion argument and coupled cap proof therefore apply unchanged. For example, a monochrome tetrahedron supplies three disjoint opposite pairs, of aggregate weight nine in the six-guard rule and six in the five-guard rule. The original one-shape rule is contained in this refinement; the preceding literal carrier witness needs only the original rule. This is a sufficient geometric class, not necessity.
