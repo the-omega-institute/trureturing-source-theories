@@ -1,0 +1,37 @@
+# Addendum: all rational Hildebrand-exposed order-five matrices, including any missing rays
+
+This extends the full five-ray rationality proof for the positive-definite positive-entry boundary to every rational completely positive A orthogonal to a Hildebrand-type exceptional copositive matrix S=DT(θ)D, even when some factor rays are absent. It does not assert rational CP factorization for every other singular or zero-entry order-five boundary point. Same citations, no separate scientific KPI.
+
+## 1. Full hypothetical column chart and active subset
+
+Hildebrand (2012), Theorems 2.3, 3.1, classifies the five isolated nonnegative zero rays. Use the centered consecutive-triple chart derived directly from the actual normalized T(θ) local rank-two Gram block:
+`(d_{j−1}^{−1} sin θ_j, d_j^{−1} sin(θ_{j−1}+θ_j), d_{j+1}^{−1} sin θ_{j−1})`
+with θ_i>0, Θ=Σ θ_i<π. Orthogonality to S makes every factor column a positive multiple of one such ray. Combine parallel columns; let J be the set of active centers. If J is empty, A=0 and the conclusion is trivial. Otherwise choose a full square B whose active columns equal the combined actual columns and whose inactive columns are any positive multiples of their corresponding zero rays. Then A=B_J B_Jᵀ, where B_J is restricted to J. The full hypothetical B is only used to certify the local multiplier and rank, not introduced as an actual factor of A.
+
+Use e(i,j)=(i−j−[i−j])/5, where [x] is the unique representative modulo five in {−2,…,2}, and B(z)_{ij}=B_{ij} z^{e(i,j)}. The upper/lower product balance gives det B(z)=C+P(z+z⁻¹), P>0, as proved in the main theorem. The actual nonreal unit multiplier ζ=−exp(iΘ) has B(ζ)*w=0 for the nonzero-entry vector w_i=d_i v_i, v_0=1, v_{i+1}=−exp(iθ_i)v_i extended periodically with v_{i+5}=ζv_i. Its consecutive extended coordinate ratios are nonreal. Because ζ≠±1, the Laurent determinant derivative is nonzero; full B(ζ) has rank four. At z=1 the determinant is nonzero: C/P=−(ζ+ζ⁻¹) belongs to (−2,2). Thus if |J|=5, A is positive definite and positive-entry and the main answer already applies.
+
+For a proper nonempty subset J, we need independent active columns at ζ. Positive diagonal row scaling symmetrizes the full twisted B: choose positive h_0 and define h_{i+1}/h_i=B_{i,i+1}/B_{i+1,i} (indices modulo five). Their product is 1 by upper/lower balance, so h is consistent including the seam. At |ζ|=1 the positive diagonal H=diag(h_i) satisfies B(ζ)* H=H B(ζ), since corresponding twists are conjugate and the scaled real coefficients agree. Hence B(ζ)(H⁻¹ w)=0. The rank-four right kernel is a line and its displayed vector has no zero entries. No proper subset of B(ζ)'s five columns is linearly dependent: extending a dependence by zeros gives a nonzero vector in this kernel with a zero coordinate, impossible. Thus B_J(ζ) has full column rank m=|J|<5.
+
+## 2. Rational Laurent nullspace without knowing the physical multiplier
+
+Define `M(z)=B_J(z)B_J(z^{-1})ᵀ.` By the same exact five-cycle no-alias computation (each shared-column difference of steps in {−2,…,2} is its unique representative), `M(z)_{ik}=A_{ik} z^{e(i,k)}` is rational Laurent. At the unit multiplier M(ζ)=B_J(ζ)B_J(ζ)* is Hermitian PSD of rank m. Choose a principal m×m minor I for which Δ(ζ)=det M(ζ)_{I,I}≠0; there is one because some m rows of the full-column-rank B_J(ζ) are independent, and their square Gram is positive definite. The full Laurent matrix has rank at most m over C(z) by its displayed factorization, and at least m over Q(z) by this nonzero rational Laurent minor. Thus it has rank exactly m over Q(z).
+
+For each l∉I, define a Laurent polynomial vector u_l(z) with coordinate l equal to Δ(z), other coordinates outside I zero, and coordinates on I equal to −adj(M_{I,I}(z)) M_{I,l}(z). These have all coefficients rational. The I rows of M(z)u_l(z) vanish by the adjugate identity, and because the I rows span the row space over Q(z), the full Laurent polynomial M(z)u_l(z) vanishes. This provides an explicit regular-at-ζ basis: the specialized vectors are linearly independent by their distinct free coordinates Δ(ζ)≠0 and number 5−m, so span ker M(ζ), which contains w. No value of ζ has to be computed rationally or algebraically for this step; it can in principle be any physical nonreal unit multiplier.
+
+For every z on the unit circle, M(z)=B_J(z)B_J(z)*. Thus M(z)u_l(z)=0 implies B_J(z)*u_l(z)=0 there, by taking the positive squared norm. Equivalently the Laurent expression B_J(z^{-1})ᵀu_l(z)=0 on the unit circle. It is a finite Laurent polynomial with real coefficients and has infinitely many zeros, hence vanishes identically (multiply by a monomial to reduce to ordinary polynomials). No Galois assumption or approximation occurs.
+
+## 3. Rational ray recovery by clearing coefficients
+
+For each active center j, let its three real entries be unknowns b_i, i in cyclic support {j−1,j,j+1}. For all l∉I, form the Laurent relation
+`Σ_i z^{-e(i,j)} (u_l(z))_i b_i=0.`
+Equate every Laurent coefficient to zero. This gives finitely many homogeneous **rational** linear equations on three real unknowns. The actual positive B entries are a nonzero solution by §2, hence the solution rank is at most two. Conversely, every real solution satisfies the specialized relations at ζ. Since the u_l(ζ) span ker M(ζ), take a complex linear combination yielding w; then it also satisfies
+`Σ_i ζ^{-e(i,j)} w_i b_i=0.`
+The adjacent extended w ratios are nonreal, so this single complex equation has real rank two. It follows that the rational system already has rank at least two, hence exactly two. Its real solution space is the actual positive column ray; rational elimination supplies a positive rational generator g_j, with zeros off support.
+
+The distance-two endpoints still occur together only in the column centered at j, whether or not the other centers are active. Consequently the actual weight λ_j=A_{j−1,j+1}/(g_j(j−1)g_j(j+1)) is positive rational, and A=Σ_{j∈J} λ_j g_jg_jᵀ. Four-square absorption produces a rational nonnegative Gram factor of width at most 4m. This proves the entire Hildebrand-exposed class, including rank-deficient and zero-entry A. In particular it does not depend on knowing a rational exposing S (indeed S was allowed arbitrary real diagonal and angles).
+
+## 4. Exact controls and scope
+
+The BigInt Laurent replay constructs 20 actual tame positive-angle normalized chart panels with arbitrary heterogeneous rational row scales and positive rational weights, and traverses all 30 nonempty proper subsets per panel. It verifies a nonzero principal pivot at the actual nonreal unit multiplier, computes explicit Cramer/adjugate Laurent nullvectors, checks all polynomial kernel rows and all active-column polynomial equations, and recovers each rational ray by a cross product of two independent coefficient rows. Actual hosted V8 PASS: 600 subsets, 600 pivots, 1500 basis vectors, 7500 kernel rows, 3200 ray polynomial identities, 4500 exact ray coordinates. The replay proves finite controls, not the general theorem by enumeration. The main proof and its original math/citation scope remain immutable.
+
+The Horn theorem covers every Horn-exposed rational A, including singular/zero-entry. Nonzero PSD exposing rays and entrywise-nonnegative exposing rays remain potentially separate on the DNN boundary. One must not infer that these two exceptional families alone exhaust all rational CP₅ matrices outside int(DNN₅).
