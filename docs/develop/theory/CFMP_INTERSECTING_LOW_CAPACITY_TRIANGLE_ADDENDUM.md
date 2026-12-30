@@ -1,0 +1,42 @@
+# Strengthening low-star capacity to ALL intersecting low masks: triangle local analytic inverse
+
+Addendum to dec31-cfmp-low-star-capacity-small-high-smoothing.md. Same actual supplier, topology, no-opposite local criterion and primary references. The new result strictly extends possible literal masks from common-vertex stars to every intersecting set of low edge slots: in K4 any pairwise intersecting set lies in a star or equals a three-edge triangle (proof: two adjacent edges ab,ac; any edge meeting both either through a or bc; if bc included, any further distinct edge fails one pair). Repeated actual owner labels are allowed, but literal low slots must meet pairwise. This adds low triangles, whose capacity is NOT just the touched-cell cut number. Opposite low pairs are not covered.
+
+## 1. General theorem
+For each actual cell t, define on nonnegative owner direction v the local support:
+ - no low slots: 0;
+ - nonempty star of literal lows: π max of those slot values;
+ - triangle of three literal lows: π max(max of the three values, half their sum).
+Write H(v) for sum over cells of these quantities with repeated literal slots counted in each triangle sum. Fix strictly positive low targets τ. Then exact condition
+                  Σ_e τ_e v_e < H(v) for every v≥0 nonzero
+is necessary for ANY ordinary metric; it is also sufficient for a unique finite positive singular low root as all high lengths zero, and hence actual ordinary metrics for every sufficiently small independent positive high target vector by analytic IFT. This is a finite piecewise-linear criterion (can check extreme rays of finitely many cones cut out by local comparison walls), genuinely weighted rather than just indicators in mixed triangle/star case. For only stars it reduces to strict cut condition by layer cake, as proved in parent note. For all-fullturn low τ=2π and all low degrees≥6, the condition holds iff no nonempty subset U consists entirely of low degree-six owners and every touched cell has exactly THREE U slots constituting a common-vertex STAR. This exact saturation obstruction remains identical to previous pure-star theorem, even when arbitrary low triangles admitted. Therefore prior voltage linear-span iff and infinite fullturn lift conclusion apply to this broader class with the same precise saturation exclusion.
+
+Necessity for arbitrary ordinary metrics: each star angle sum<π from common truncation vertex as before. Each low triangle has pairwise angle sums<π (each pair meets at one actual vertex, third high there positive), so its positive angle vector lies strictly within polytope Q={α≥0 : α_i+α_j≤π all pairs}. This polytope has vertices 0, the three π unit vectors, and (π/2,π/2,π/2): if any coordinate0 remaining interval triangle, if all positive a vertex must have three pair bounds tight → half values. Its support on v≥0 is stated local max. Each actual weighted contribution on a cell with at least one positive-weight slot is STRICTLY smaller than its support (the vector of positive ordinary angles lies in interior of local angle polytope; move a little toward one positive coordinate). Other cells contribute0. Therefore sum strict.
+
+## 2. Exact triangle zero-high raw and local inverse
+
+Use low triangle 01,02,12 with low coshes r,s,t>1, all complementary star edges high coshes1. Direct actual raw identity gives
+ f_r=(s+t+1−r)/sqrt(D), D=r²+s²+t²+2rst−1,
+ and cyclic formulas. Identity D−(s+t+1−r)²=2(r−1)(s+1)(t+1)>0 proves low raw interior at every finite positive low assignment. Also f_r+f_s=2(t+1)/sqrt(D)>0 implies pair angles have sum<π, and similarly all other pairs. Thus actual singular triangle low map takes values in strict interior of Q.
+
+Conversely let desired angles α_i>0 with α_i+α_j<π. Write c_i=cosα_i, so c_i+c_j>0 for every pair. Define
+ r_i=1+2(1−c_i²)/[(c_i+c_j)(c_i+c_k)]>1.
+This is the unique finite positive cosh assignment. To verify, set K=1+c1c2+c1c3+c2c3=(c_i+c_j)(c_i+c_k)+1−c_i²>0, and d=4K/[(c1+c2)(c1+c3)(c2+c3)]>0. Then r_i+1=d(c_j+c_k)/2, and hence N_i=r_j+r_k+1−r_i=d c_i. The exact difference identity above yields
+ D−N_i²=2(r_i−1)(r_j+1)(r_k+1)=d²(1−c_i²),
+ so D=d² and actual f_i=c_i. Conversely at any given low assignment with these cosines, f_j+f_k=2(r_i+1)/sqrt D determines other pair sums; same difference identity solves uniquely r_i−1=2(1−c_i²)/[(c_i+c_j)(c_i+c_k)]. Thus analytic bijection on positive low lengths via arcosh to interior Q. This is not inferred from angle-space boundary continuity alone.
+
+For high edge from one triangle vertex to the fourth vertex, with adjacent low coshes r,s and opposite low t, substituting into prior exact derivative S at high raw r_target=1 gives S=2(1+t)/[(1+r)(1+s)]>0. Thus all high raws strictly interior on small positive high perturbations and all low raws interior by above. Primary Luo–Yang Prop4.4 yields genuine tetrahedra. By ordinary local Hessian limit and differentiable inverse, singular low Jacobian symmetric positive definite exactly as parent §3; potential on positive orthant extends C¹ to allowed nonnegative directions via continuous bounded low angles, own derivative0 at zero since high/low raw target=1 gives angle0. This works even if one of triangle lows approaches zero: formula remains defined and bounded, local mask reduces to adjacent pair.
+
+## 3. Weighted capacity sufficiency, no ray special cases needed
+
+For any cell low potential Φ built as parent §3, we now know its gradient image exactly the interior of its local compact angle polytope Q (simplex for stars, pair-sum polytope for triangles). For direction v≥0, convex support inequality at any fixed positive x gives
+ Φ(t v)≥Φ(x)+∇Φ(x)·(t v−x).
+Taking lower limit after dividing by t gives ≥∇Φ(x)·v. Supremize over all positive x to get ≥support_Q(v), since gradient image is full interior. Conversely differentiate along ray (including allowed boundary by continuity) and bound v·∇Φ(sv)≤support_Q(v), so Φ(tv)≤Φ(0)+t support_Q(v). Thus exact recession equal support, avoiding detailed asymptotic cases. Same uniform equi-Lipschitz max-norm sphere argument as parent §4; weighted capacity strict on compact normalized sphere gives positive uniform slack by continuity. Global convex coercivity, positive interior minimizing vector (zero coordinate inward derivative −τ), positive-definite stacked owner Hessian and unique singular solution all unchanged. High analytic smoothing and actual gluing unchanged by triangle local S positivity. This proves full general equivalence.
+
+## 4. Fullturn low min-six sharp simplification
+
+For every v≥0, each local star support≥(π/3)Σ of literal low-slot values, with equality in a touched star possible ONLY for three slots and all three equal (strict on one or two slots even when some zero). Every touched triangle support≥(π/2)Σ values, therefore strictly larger than π/3 times sum. Summing slots gives H(v)≥(π/3)Σ_e deg(e) v_e≥2πΣ_e v_e. If equality for nonzero v, all positively weighted owners have degree6, and every touched cell is triple STAR with all three equal positive values. Thus U={v_e>0} is precisely a forbidden nonempty closed subset (every touched cell has exactly three U literal slots at common vertex). Conversely such a U gives equality for indicator v=1_U. This proves exact strict-capacity criterion for mixed stars/triangles, no new graph enumeration. Actual ordinary obstruction in equality case already necessary by truncation budgets. All topology/voltage/branched fullturn lift conditions from parent §6 transfer unchanged.
+
+## 5. Exact replay and scope
+
+Companion dec31-cfmp-intersecting-low-capacity-triangle-addendum-replay.js 3947B actual hosted BigInt rational PASS34200, 2744 low cosh triples in [1,15/2] validating actual raw signs/squares and difference identity and every high derivative (including unit parameters), 1584 independently specified rational cosine triples with positive pair sums, validating exact inverse and all reconstructed raw sign/squares. All prior actual carrier/voltage controls retained separately. This is stronger theorem, not mere another example or numerical closure. The earlier common-vertex result remains special case; consolidate in same submission if appropriate. No unrestricted min6/no-opposite conclusion for BASE fullturn, no assertion of large high targets; the actual all-fullturn family needs the stated voltage rank condition and large n. Independent mathematical and exact replay review passed.
