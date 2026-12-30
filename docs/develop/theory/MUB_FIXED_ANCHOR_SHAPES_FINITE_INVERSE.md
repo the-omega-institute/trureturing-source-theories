@@ -51,4 +51,3 @@ Companion replay checks the cubic coefficients, literal quartic identity, its sh
 ## Additional physical admissibility filter
 
 The separately derived universal strict variance inequality gives H_i=1−k_i²−2v_i=h(R−8C_i/3)>0. Hence actual quartic candidates must satisfy R>(8/3) max_i C_i. At the middle-shape anchor the stronger bound H_i/v_i>4/sqrt3 gives R>(8/3+4/sqrt3) C_middle. Also the derivative of E(X)/h² is (8/3)X−R, strictly negative throughout the interval of actual shape constants. Thus the signed products k_i μ_i=E(C_i)/12 strictly decrease in shape order within every actual face. These are further necessary filters, not automatic for all quartic roots.
-
