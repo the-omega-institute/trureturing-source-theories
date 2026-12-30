@@ -1,0 +1,42 @@
+# Properness of bounded-minimum intrinsic shape sublevels for actual independent quaternionic quartets
+
+This extends the minimal-anchor compact boundedness to the entire actual all-independent quaternionic MU quartet locus in H³. For every finite M, there is a finite upper bound T(M) on all four intrinsic shape constants of every such quartet with min C_i≤M. Equivalently, in any actual all-independent quartet sequence with at least one shape tending to infinity, all four shapes tend to infinity (after selecting the unbounded subsequence). On every bounded-minimum sublevel, all four discriminant scales and all pairwise shape gaps are uniformly positive, and the actual normalized ray-family sublevel is compact, if nonempty. No assertion of nonemptiness or unrestricted complex MUB6 absence is made. We use the actual protected prior global separation from the complete complex-triple boundary (#1864, MUB_COMPLEX_TRIPLE_BOUNDARY_FULL_LOCAL_RIGIDITY.md, blob5961304d278ef0d8ec6d856b7f55a0f8742f36f7).
+
+## 1. Exact exclusion of three nonpure constant relative profiles at a common anchor
+
+Fix a coordinate basis A and Fourier reference C. Two other actual quaternionic MU frames B,D have literal diagonal rows α_i+β_i J, γ_i+δ_i J times F. Suppose their first-component squared magnitudes are constant across i, strictly between zero and one, so each of α,β,γ,δ has positive constant modulus. Assume also the actual B-D relative first-component squared magnitudes are constant across i, strictly between zero and one. Then the two relative complex component rows f,g both have positive constant moduli. Every underlying and relative component is separately Fourier-flat, by actual quaternionic MU and the bijective three-point (difference,sum) Fourier index map.
+
+The exact constant-flat phase theorem then says each of the six complex rows, after division by its zeroth entry, takes values in μ3. For any such normalized μ3 phase row, its exponent sequence on F3 is the unique quadratic polynomial with zero constant term, say c i²+d i. Flatness implies c≠0: a linear character with all entries same nonzero magnitude has nonzero cyclic autocorrelation of magnitude three times that squared magnitude. This conclusion applies to every one of α,β,γ,δ,f,g.
+
+Write the underlying phase rows as α_i=a α'_i, β_i=b β'_i, γ_i=c γ'_i, δ_i=d δ'_i, with a,b,c,d∈C nonzero and all primed phases in μ3, each zeroth phase one. The literal quaternionic relative components are
+ f_i=conj(α_i)γ_i+β_i conj(δ_i),
+ g_i=conj(α_i)δ_i−β_i conj(γ_i).
+Equivalently
+ f_i=ξ_i(P+Qχ_i),  g_i=ξ'_i(P'+Q'χ_i),
+ ξ_i=conj(α'_i)γ'_i, ξ'_i=conj(α'_i)δ'_i,
+ χ_i=α'_i β'_i conj(γ'_i) conj(δ'_i),
+ P=conj(a)c, Q=b conj(d), P'=conj(a)d, Q'=−b conj(c).
+All coefficients are nonzero and the ξ,ξ',χ phases are in μ3. Their common ratio obeys the exact relation
+                      (Q'/P')/(Q/P)=−|c|²/|d|²<0.       (1)
+
+If χ takes all three cubic roots, constant |f_i|² is impossible: it would make Re(conj(P)Q χ_i) the same for all three roots, hence zero on their noncollinear directions by summing, forcing conj(P)Q=0. If χ takes two distinct values, absorb one of them into both Q,Q', leaving values 1,θ with θ∈μ3\{1}; (1) is unchanged. Since f and g after normalization have phase ratios in μ3, and ξ,ξ' also do, both ratios
+              (P+Qθ)/(P+Q),  (P'+Q'θ)/(P'+Q')
+are cubic roots. The denominators are nonzero because f,g have positive constant modulus. Neither ratio can equal 1 (would give Q=0 or Q'=0) nor θ (would give P=0 or P'=0). Thus both equal θ². Solving the linear equation gives Q/P=−(1−θ²)/(θ−θ²) and identically Q'/P' equal to the same nonzero number. This contradicts (1), because |c|²/|d|²>0.
+
+Finally suppose χ constant. Denote the quadratic coefficients of the four primed phases by A2,B2,C2,D2∈F3\{0}. The two relative rows have nonzero constant factors P+Qχ and P'+Q'χ, so their phase quadratic coefficients are C2−A2 and D2−A2. As both rows are flat, both coefficients are nonzero, forcing C2=D2=−A2 (there are only two nonzero residues). But the quadratic coefficient of χ is A2+B2−C2−D2 = B2 mod3, nonzero, contradicting constancy. This exhausts all three possibilities. There is therefore no actual quaternionic MU quartet with all three of the relative first-component profiles at one anchor constant and nonpure. Unlike the distinct-relative-mass chirp obstruction, this lemma treats precisely the entirely constant case and uses both actual relative components.
+
+## 2. Global bounded-minimum shape properness
+
+Suppose actual all-independent quartets exist in a sequence with some bounded intrinsic anchor A, C_A≤M, and another anchor C with C_C→∞. Choose the anchor labels by finite subsequence. Normalize each actual quartet with A coordinate and C standard F, then pass to a subsequence of the finitely many bounded diagonal quaternion coefficients. The normalized unitary ray families and actual pairwise MU constraints are closed, giving an actual limit quartet (not presumed independent).
+
+The actual shape/variance relation on faces ABC and ACD says v_A=(C_A/C_C)v_C→0, because every actual variance of three squared masses in [0,1] is ≤3/4. Consequently in the limit the first-component squared-magnitude rows of B and D relative to C are constant at A.
+
+By the established full complex-triple boundary separation #1864, the limit cannot contain any complex triple. In particular neither of those constant profiles can be pure (constant 0 or1), because a pure quaternionic diagonal row gives a third complex basis together with A and C; a transverse pure row is represented complex after right multiplying the rays by J and reversing Fourier columns. Therefore all four limiting underlying component magnitudes are positive.
+
+The limiting B-D relative first-component profile cannot have three distinct values by the exact constant-magnitude two-term interference obstruction proved in the previous native and written result. Thus the actual discriminant of face ABD at anchor A tends to zero. Its positive scale h, cube root of that discriminant, tends to zero. Since the actual anchor shape C_A≤M, v_A=h C_A→0 on that third face as well. The limiting B-D profile is consequently constant. This profile cannot be pure either: the diagonal unitary sending B to F preserves A coordinate rays and converts D into its literal relative diagonal quaternion row; if this row is pure, it exhibits another complex triple, forbidden by #1864. Hence the limiting three profiles are all constant and nonpure, which Section1 excludes. This contradiction proves that for each M finite, C_A≤M forces a uniform bound on the largest anchor shape of every actual all-independent quartet. No numerical T(M) is asserted.
+
+## 3. Compactness and separation of bounded-minimum actual sublevels
+
+Use the just-proved upper bound to put all shapes of the sublevel min C_i≤M into one bounded interval [c0,T(M)]. For any face of an actual all-independent quartet, the exact shape-scale formula #1881 is h=(72 W R−96 U)/(128+27R³), R>8 Cmax_face/3, W the shape sum and U the pair sum. As in the earlier compact minimal-anchor proof, the numerator is uniformly positive for bounded R because U≤W Cmax_face. If any h tends to zero on this sublevel, then R→∞, hR→0. The actual face mean-square and variance identities give k_i²=1+h(2C_i/3−R)→1 and v_i=h C_i→0. Thus that face in the limit is a pure complex triple, impossible by #1864. All four h therefore have a uniform positive lower bound. This ensures every limiting actual normalized ray-family in the sublevel is still all-independent. Its intrinsic shapes are continuous as the ratios of actual variance to positive face scale. The limit still has min C_i≤M, so the normalized sublevel is closed inside the compact normalized unitary ray-family space, hence compact. If any two anchor shape differences approached zero, that compact limit would give equal intrinsic shapes contrary to the actual complete pairwise-distinct theorem #1873, hence there is a uniform positive shape gap too.
+
+This properness is genuinely broader than earlier fixed-minimal results: no exact minimal anchor, bounded individual product, skew sign or initial shape ratio is assumed. It confines all possible unbounded all-independent quartet shape behavior to the sole regime where every intrinsic shape diverges together. The theorem is qualitative about T(M), and it does not rule out that remaining regime or prove existence of a quaternionic quartet.
