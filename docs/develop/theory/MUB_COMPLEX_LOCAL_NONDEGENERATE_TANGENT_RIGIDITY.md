@@ -33,7 +33,7 @@ The exact resultant in k is y² times
  4l²(x²−x+y²+R y+1)−4R l(x²−2x+y²)+3(x²−3x+y²−R y+3).
 For y≠0 this quadratic in l must vanish; its leading coefficient is 4[(x−1/2)^2+(y+R/2)^2] and discrim is −48[R(x−1)−y]^2. At zero leading coefficient (x=1/2,y=−R/2), constant is12 nonzero. Otherwise discriminant must be zero, y=R(x−1). On this line l=R(2x−3)/(2(2x−1)); substituting g gives
  [(2k(2x−1)−R)^2+36(x−1)^2]/[4(2x−1)^2]=0,
-forcing x=1,y=0 contradiction. Thus y=0. The two equations reduce to k+lx=R(x−1)/2 (at x=1 follows from g; otherwise f). 
+forcing x=1,y=0 contradiction. Thus y=0. The two equations reduce to k+lx=R(x−1)/2 (at x=1 follows from g; otherwise f).
 
 The four imaginary reduced equations have odd derivative in directions δu,δv of rows 1 and −δu,−δv of rows2. After nonzero constant factors, the first three are
  Im((ω A−1) conjugate(δu))=0,

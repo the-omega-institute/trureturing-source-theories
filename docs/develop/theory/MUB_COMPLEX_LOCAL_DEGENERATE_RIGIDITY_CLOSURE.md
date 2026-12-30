@@ -1,6 +1,6 @@
 # Complete local rigidity near a complex quaternionic MUB4: degenerate tangent closure
 
-This note completes the preceding nondegenerate tangent local rigidity theorem [`MUB_COMPLEX_LOCAL_NONDEGENERATE_TANGENT_RIGIDITY.md`](MUB_COMPLEX_LOCAL_NONDEGENERATE_TANGENT_RIGIDITY.md). We prove there is no sequence of actual all-independent quaternionic MU quartets in H³ approaching a complete complex qutrit MUB4 (in actual ray-basis topology, allowing quaternionic unitary and right ray gauges). No unrestricted MUB6/no-general-quartet assertion. The proof covers the two remaining degenerate tangent patterns by an anchor change and a secondary analytic blow-up. 
+This note completes the preceding nondegenerate tangent local rigidity theorem [`MUB_COMPLEX_LOCAL_NONDEGENERATE_TANGENT_RIGIDITY.md`](MUB_COMPLEX_LOCAL_NONDEGENERATE_TANGENT_RIGIDITY.md). We prove there is no sequence of actual all-independent quaternionic MU quartets in H³ approaching a complete complex qutrit MUB4 (in actual ray-basis topology, allowing quaternionic unitary and right ray gauges). No unrestricted MUB6/no-general-quartet assertion. The proof covers the two remaining degenerate tangent patterns by an anchor change and a secondary analytic blow-up.
 
 ## 1. Remaining normalized tangent directions
 
