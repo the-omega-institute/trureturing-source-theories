@@ -28,6 +28,8 @@ Primary earlier n=4 closure: David Ganz, *Sharp universal incompatibility of thr
 
 ## 2. Rational parameter that exactly covers all n≥5
 
+For n≥3 the authors' polynomial expands directly as μ_{3,n}(t)=t^{n−3}[t³−3t²+3(1−1/n)t−(1−3/n+2/n²)]. Substitution t=1+c gives the cubic stated above. Its positive zero gives a positive selected-sum root 1+c; all other cubic roots have nonpositive c or are nonreal, so this is the largest real root of μ. (The authors establish the full real-rootedness of μ independently.)
+
 Introduce v>0 and define rational functions
 
     n(v)=32/[v^4(v^2+6)],       c(v)=v^2(v^2+6)/8.
