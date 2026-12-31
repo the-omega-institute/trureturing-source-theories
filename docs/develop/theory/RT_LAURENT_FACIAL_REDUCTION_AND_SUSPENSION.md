@@ -54,3 +54,14 @@ For the universally rigid bar framework, equilibrium stress S is symmetric, zero
 ## Independent exact replay
 
 `the companion independent construction`: reconstructed C,N,B(t), checked all 45 entries GN=0, all 50 omitted coefficients zero, recovered exact determinant (-1200,-560), separately checked all coefficients of the two quadratic forms and their trace cancellation, W_1 support, literal 35 integer edge lengths, ten free irrational squared distances, exact suspension stress balance and equilibrium. No floating arithmetic. Algebraic positivity/rank and induction are proved above. Prior sources independently checked: Tanigawa arXiv:1603.09586 §2–3, Laurent 1997 Eq. (8)–(9) directly, Laurent–Varvitsiotis 2014 §4.2. No remote writes, no Lean claim.
+
+## Explicit lifted second-step certificate (optional stronger arithmetic attachment)
+
+To remove any need even for abstract row reduction, scale Z by the positive L=20+4t. Then Z'= (2+2t)u uᵀ+v vᵀ because L/(2t)=2+2t. Write λ=8, μ=12+4t, so λ+μ=L. For arbitrary symmetric B, set X=CᵀBC. The exact linear functional ⟨Z',B⟩ is the following expression in *specified* entries of X only:
+
+(2+2t)(5 X_aa+ X_bb) + 4(X_cc+X_dd) + (6+2t)(X_ee+X_ff)
+ −4(1+t)(X_ce+X_cf+X_de+X_df)
+ −λ X_pq −μ X_pr + L(X_bc+X_be)
+ −λ(X_ad+X_de) −μ(X_af+X_cf).
+
+Indeed the original free contribution is −L B_ab+λ B_cd+μ B_ef. The formula replaces it by −λ(B_ab−B_cd)−μ(B_ab−B_ef). Since X_pq=B_ab+B_bc+B_be−B_ad−B_cd−B_de and X_pr=B_ab+B_bc+B_be−B_af−B_cf−B_ef, the displayed expression follows. As all its entries are prescribed, this is identically zero on the original affine partial matrix: its exact value is checked by the literal assigned integers and t²=5. Let W₂ be the 9×9 symmetric matrix having diagonal coefficients as displayed and half the displayed coefficient in each offdiagonal position, with all other entries zero. Then W₂ is explicitly in Q(t), support restricted to specified positions, ⟨W₂,X⟩=0 on the original affine constraints, and C W₂ Cᵀ=Z'. Thus W₂ is positive semidefinite on F_1's underlying six-space and has relative rank2. This is an explicit genuine second-step exposing matrix, not an assertion that W₂ is globally PSD. The companion replay checks every one of the 36 compressed entries.
