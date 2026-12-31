@@ -18,4 +18,4 @@ For each unordered pair i<j, compute s_ij=|P_i−P_j|²−(r_i+r_j)² by direct 
   14: 4(b−1)(b+1);
   35: 4(3b²−4)/b².
 Every nonconsecutive slack is strictly positive in the stated range. For 02, b²(b−1)≤(5/2)²(3/2)=75/8<12≤4+4b, which proves strict positivity exactly. Consequently the entire alternative is valid for every ε∈[0,1/2]. This addendum verifies an explicit larger interval for the comparison packing; it does not claim that the global perimeter minimum remains type B throughout that interval. The analytically proven sufficiently-small-positive-ε interval remains the complete refutation.
-The replay below independently expands and factors all 15 squared slack polynomials over Q[b,q]/(q²−b²+1); no approximations. 
+The replay below independently expands and factors all 15 squared slack polynomials over Q[b,q]/(q²−b²+1); no approximations.
