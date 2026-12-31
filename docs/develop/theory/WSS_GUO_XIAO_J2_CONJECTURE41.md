@@ -118,7 +118,7 @@ Now set a=δ=Q^(−L). This specialization is legitimate in the canceled identit
 From (4) and §4, each complete j-block t d≤j≤(t+1)d−1 has zero limit at ζ. The last block Md≤j≤Md+h contains all of I_r and all terms outside I_r vanish; its limit is also zero. Therefore S(n,s;q) has a finite value at ζ and equals zero. This argument works for every divisor d>1 of n without restricting 6s and without canceling B_x modulo [n].
 
 Write S=N(q)/D(q) in lowest terms over Q[q]. Since Φ_d is irreducible, if D contains Φ_d then the rational function has a pole at ζ, impossible. Thus Φ_d∤D and Φ_d|N. The cyclotomic factors are pairwise coprime; hence
-  [n]=∏_{d|n,d>1} Φ_d(q) divides N, with gcd([n],D)=1. 
+  [n]=∏_{d|n,d>1} Φ_d(q) divides N, with gcd([n],D)=1.
 The right-hand side R(n;q) of (C) is visibly a multiple of [n] in the corresponding localization (q is a unit at all primitive roots, 24 is a nonzero rational scalar). Therefore S−R ≡0 mod [n].
 
 Separately, the already established Guo–Xiao Theorem 1.1 gives S−R≡0 mod Φ_n(q)^4 for this exact normalized sum. The denominator of S contains no uncanceled Φ_n factor by the preceding proof; alternatively at d=n, x=3s≤h and all length indices in the literal denominator are ≤2h=n−1, so it is regular. Since [n] contains Φ_n to exactly the first power and all other factors are distinct irreducible cyclotomic polynomials, lcm([n],Φ_n^4)=[n]Φ_n³. Combining the two congruences proves the literal (C) for every n,s in its original domain. This completes the part of Guo–Xiao Conjecture 4.1 not covered by Qi Theorem 1.5. No claim is made to reprove the credited fourth-power theorem or Qi's already settled Conjecture 4.2.
