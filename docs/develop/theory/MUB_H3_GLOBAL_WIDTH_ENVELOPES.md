@@ -1,0 +1,57 @@
+# Quantitative global small-width and unbalanced-face envelopes for H³ quartets
+
+Jan 2 research after protected Jordan elimination. This extends #1907 fixed-minimal-anchor quantitative chirp obstruction and the qualitative all-three constant lemma in MUB_KRAMERS_BOUNDED_MINIMUM_SHAPE_PROPERNESS.md to every anchor, without a minimal-shape equality, any prescribed shape ratios, or numerical sampling. Prior protected MUB_KRAMERS_GLOBAL_QUARTET_COMPACTNESS.md gives global compactness qualitatively; #2109 bounded raw chart uses (theta,l,S,t). Primary MacGregor Hexagon2612.01010v2 Lemma1/3 and v1 PDF Lemma3 (shared-label collinear profiles, repeated iff dependent); Chterental–Đoković arXiv0708.4051 Problem6.3. MacGregor Hexagon2611.01171v3 Cartan coupling also reviewed. This does not exclude all-independent quartets, and no public first-solve claim.
+
+## 1. Uniform near-constant phase lemma
+
+Let a_i, i∈F3 be a complex component of an actual diagonal-Fourier MU relative quaternion row, so cyclic autocorrelation Σ conj(a_i)a_(i+1)=0. Its squared magnitudes lie in [0,1] within ε of their mean m_a≥m>0. Assume ε≤m^(3/2)/128 (and m≤1/2 for the minimum across complementary components). Then ε<m, all entries nonzero. Write a_i=|a_i|u_i; L_i=conj(u_i)u_(i+1) unit with product1. Each |a_i a_(i+1)|∈[m_a−ε,m_a+ε], so δ=|Σ L_i|≤3ε/m_a≤3ε/m<1/16. Their monic cubic is z³−D z²+conj(D) z−1 where D=Σ L_i. Thus |L_i³−1|≤2δ<1/8, and nearest cubic root within (2δ)^(1/3)<1/2; both other roots at distance≥sqrt3−1/2>1, so nearest root ζ_i satisfies |L_i−ζ_i|≤2δ (this avoids any fragile cubic argument choice). Set χ_0=1, χ_1=ζ_0, χ_2=ζ_0 ζ_1, all in μ3. Ideal a'_i=sqrt(m_a) u_0 χ_i then
+ |a_i−a'_i|≤ ε/sqrt(m_a)+4δ sqrt(m_a) ≤13 ε/sqrt(m_a)≤13 ε/sqrt m.
+We can use the individual row's δ_a=3ε/m_a in this inequality. Actual and ideal moduli≤1. Any such ideal row is a μ3-valued phase row times an absorbed constant, and its exponent on F3 is quadratic with zero constant term. Its quadratic coefficient cannot be zero if 78 ε/sqrt m <3m: actual autocorrelation=0, and ideal minus actual autocorr≤6*(13 ε/sqrt m); zero quadratic coefficient would give magnitude 3 m_a≥3m.
+
+## 2. Quantitative two-small-one-large exclusion (all anchors)
+
+At an actual all-independent anchor A, all three centered first-component squared-mass profiles are positively proportional by prior common order. Let the widest profile have width S>0 and minimum adjacent gap G=min(theta,1−theta)S, with 0<theta<1. Suppose both other profiles have all centered deviations from their own means ≤ε. This stronger centered-deviation theorem includes the width formulation, since width≤ε implies centered deviation≤ε (for the bounded chart use ε=tS). Choose as Fourier reference the one external basis common to the two smaller faces. Then actual underlying quaternion rows are alpha_i+beta_i J and gamma_i+delta_i J; the two first-component squared magnitude profiles x_i,y_i have means x,y and maximum centered deviations≤ε. The wide relative first component is f_i=conj(alpha_i)gamma_i+beta_i conj(delta_i), with |f_i|² spread S. Let m=min(x,1−x,y,1−y).
+
+If ε≤S²/64, then m>m0=S²/6. To see: if one of the four means≤m0, its corresponding component square at each row ≤m0+ε. Relative squared masses have baseline x_i y_i+(1−x_i)(1−y_i), range≤4ε, and interference magnitude ≤2 sqrt(x_i(1−x_i)y_i(1−y_i))≤sqrt(m0+ε). Hence whole range≤4ε+2 sqrt(m0+ε)≤S/16+2S sqrt(35/192)<S (S≤1; square compare 4*(35/192)<(15/16)^2). Contradiction.
+
+Assume now ε≤min(m0^(3/2)/128, G sqrt(m0)/224); this implies ε≤S²/64. Apply Section1 to each of four component rows with mean bound m0. Their ideal constant-modulus rows have total relative component f'_i=P ξ_i+Q ψ_i, with ξ,ψ∈μ3 and |P|=sqrt(xy), |Q|=sqrt((1−x)(1−y)). Literal actual and ideal f have modulus≤1 (two-term Cauchy). Component perturbation ≤13 ε/sqrt(m0), product perturbation ≤26 ε/sqrt(m0), f perturbation ≤52 ε/sqrt(m0), mass perturbation ≤104 ε/sqrt(m0). Since 208ε/sqrt(m0)<G, the ideal relative masses are all distinct; the ratios ψ_i/ξ_i run through all cubic roots, absorbing prefactor write ψ_i/ξ_i=omega^(k i), k=1 or2. Write ξ_i=omega^(c i²+d i) times common phase. Expanding the ideal cyclic autocorrelation gives:
+- c=0: magnitude=3 | |P|²+|Q|² omega^k | ≥(3/2)(|P|²+|Q|²) ≥3m0(1−m0);
+- c≠0: only one cross term survives, magnitude=3|PQ|≥3m0(1−m0).
+Here x,y∈[m0,1−m0]; min baseline xy+(1−x)(1−y)=2m0(1−m0) at opposite endpoints, and x(1−x),y(1−y)≥m0(1−m0). This is the stronger lower bound linear in m0 rather than quadratic; all constants explicit. Since m0≤1/6, ideal autocorr magnitude≥(5/2)m0. But actual corr(f)=0 and perturbation≤6*52 ε/sqrt(m0)≤(312/128)m0<(5/2)m0. Contradiction.
+
+Thus any nonnegative ε bounding the smaller profiles’ maximum centered deviations must exceed min(m0^(3/2)/128,G sqrt(m0)/224). The smaller width bound ε=tS is a sufficient specialization. Every actual all-independent raw anchor chart therefore satisfies
+ t > min(S²/(768 sqrt6), min(theta,1−theta) S/(224 sqrt6)).
+For rational interval arithmetic one may weaken to t > min(S²/1882, min(theta,1−theta) S/549), since both integer denominators exceed the exact. Equivalently t is outside the simultaneous inequalities for S² and theta_min S; a genuinely global curved exclusion adjacent to t=0, not a sampled cone. It holds without choosing A as minimum intrinsic shape and for any order of the three incident face scales. If actual m is available, the same proof directly gives ε>min(m^(3/2)/224,G sqrt m/224) (ideal autocorr≥3m(1−m)≥1.5m, 312/224<1.5). This latter inequality does not require derivation of m0 from S.
+
+## 3. Quantitative all-three-small nonpure obstruction (uniform in theta)
+
+At any anchor let the three relative profiles have maximal width S and six means/complementary means minimum m. Suppose m>0 and S≤m^(3/2)/256. All six actual complex component rows (alpha,beta,gamma,delta and the two relative f,g) can be approximated by constant-modulus μ3 chirps from Section1 with ε=S; all six ideal quadratic coefficients are nonzero as 78 S/sqrt m≤78m/256<3m.
+
+As in the prior exact all-three constant proof, write ideal underlying complex rows as α'_i=a A_i, β'_i=b B_i, γ'_i=c C_i, δ'_i=d D_i where upper-case rows are μ3 with first entry1. Ideal relative rows are e E_i, f F_i with μ3 first entry1. All |a|,...,|f|≥sqrt m. The actual relative identities and approximation give (each row error≤η=65 S/sqrt m since two products and one output)
+ |P+Q χ_i−e ζ_i|≤η, |P'+Q'χ_i−f ζ'_i|≤η,
+ P=conj(a)c, Q=b conj(d), P'=conj(a)d, Q'=−b conj(c),
+ χ_i=A_i B_i conj(C_i) conj(D_i), ζ_i=E_i/(conj(A_i) C_i), ζ'_i=F_i/(conj(A_i) D_i).
+Every phase here is μ3 and zeroth phase1. Exact amplitude ratio relation (Q'/P')/(Q/P)=−|c|²/|d|²<0, and |P|,|Q|,|P'|,|Q'|≥m.
+
+Subtract the zeroth approximation times ζ_i to get |P(1−ζ_i)+Q(χ_i−ζ_i)|≤2η, analogously primed. If any χ_i=θ≠1, ζ_i cannot be 1 or θ, since that would give a term of magnitude≥sqrt3 m>2η. Thus ζ_i=θ² and ζ'_i=θ². Solve the linear inequality: both Q/P and Q'/P' lie in disk of radius 2η/(sqrt3 m)<1 around the same unit R=−(1−θ²)/(θ−θ²). Their inner product with R as real vectors is positive; impossible for negative real multiples. Thus χ≡1.
+
+The two approximations at i and0 now imply |e(1−ζ_i)|≤2η, |f(1−ζ'_i)|≤2η; since |e|,|f|≥sqrt m≥m and again sqrt3 m>2η, both ζ≡ζ'≡1. The quadratic coefficients (in F3) for E,F are consequently C2−A2,D2−A2. Each of A2,B2,C2,D2,E2,F2 nonzero. As F3* has only two elements, C2=D2=−A2, but χ quadratic coefficient A2+B2−C2−D2=B2≠0, contradict χ≡1. This is a uniform quantitative proof including m→0, not a limiting argument with assumed support.
+
+Conclusion:
+ **m³ < 65536 S²**.
+All-small anchor widths force some mean/complement arbitrarily close to pure at a controlled polynomial rate; the prior all-three constant lemma covered S=0 with nonzero support but gave no explicit rate. If m=0, the displayed inequality holds trivially for actual S>0; all-independent actual anchors have every component full support. This does not itself supply quantitative near-complex-boundary rigidity; prior #1864 is qualitative.
+
+## 4. Literal support envelope
+For sorted widest profile x=(l,l+theta S,l+S), actual alpha cyclic autocorrelation gives triangle lengths sqrt(x_i x_j), hence sqrt(x1 x2)≤sqrt(x0 x1)+sqrt(x0 x2). Divide using strict support to get l≥x1 x2/(sqrt x1+sqrt x2)^2>x1/4 (strict x2>x1). Therefore l>theta S/3. Complementary beta profile sorted opposite yields 1−l−S>(1−theta)S/3. Summing yields S<3/4 exactly. The nonstrict endpoint is attainable in an actual dependent triple: p rows alpha=(0,0,sqrt3/2), beta=(1,1,−1/2) in quaternion p=alpha+beta J, cyclic sums zero, hence x=(0,0,3/4). This proves sharp span supremum over actual individual MU triples but does not claim independent triples approach that endpoint or any quartet realizes it.
+
+## 5. Combined global use and boundaries
+The four raw variables now lie inside three curved explicit envelopes: strict support S<3/4 and l bounds; t lower by S,theta; smallest six profile mean cube <65536 S². The first two remove broad parts of existing raw cube and t degeneracy without astronomical general QE margins; the third identifies exactly which pure-face neighborhoods must be handled as S→0. None depend on samples, fixed ratio, or minimal equality. The theta→0 or theta→1 simultaneous extreme-shape branch still requires quantitative reflection and near-complex rigidity; existing protected compactness proof excludes these limits qualitatively, and the prior effective semialgebraic margin is extremely small. No full global contradiction established, and no public first KPI. Exact replay of algebra/constants and endpoint is supplied in jan02-mub-global-width-envelope-audit.py.
+
+## 6. Explicit stronger protected remote-shape bound (discriminant exponent 3)
+Library-first cross-check: MUB_KRAMERS_ALL_ANCHOR_REMOTE_SHAPE_GAP.md already established ε>g^6/10^6 uniformly and C_C/C_A<10^12/h_ABD^18. The present theorem strictly strengthens both, rather than re-counting the prior generalization. Apply Section2 to arbitrary reference C and relative ABD profile with span S and minimum adjacent gap g=G. Write δ=g(S−g)S=h_ABD^(3/2). Since S≥2g,g≤1/2, ε>g³/(96 sqrt6) by both alternatives. More strongly S³≥4δ and gS=δ/(S−g)≥δ/S≥4δ/3 by exact S<3/4; therefore ε>δ/(192 sqrt6) (first denominator192 sqrt6, second168 sqrt6). For each small face ACB,ACD, variance v_A=(C_A/C_C)v_C, and any actual face v_C=(2/3)(theta²−theta+1)S_C²≤3/8 by Section4. For any three centered real coordinates, maximum deviation²≤(2/3)variance, by Cauchy on the other two. Thus ε≤(1/2)sqrt(C_A/C_C), and combining gives
+
+ **C_C/C_A < 55296 / h_ABD³**
+
+for every ordered choice of reference C, anchor A and remaining B,D in an actual all-independent quartet. Here 55296=(96 sqrt6)² and h³=δ², no numerical assumptions. This is a dimension-free-in-shape-ratio but H³-specific physical inequality; the singular exponent improves by factor six over the protected h^-18 result, and the constant decreases from 10^12. It directly restricts all four-face intrinsic shape ratios relative to any opposite independent discriminant; global compactness still requires control as every relevant discriminant tends to zero, not supplied by this inequality alone.
+
+Independent analytic audit and exact replay passed including the centered-deviation strengthening and discriminant exponent-3 constants. This is not a full H³ classification.
