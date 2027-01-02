@@ -1,0 +1,59 @@
+# Rank-three CPSD rational descent for the complete calibrated three-axis sector
+
+## Theorem and scope
+Let X_l, l in arbitrary finite L, be positive semidefinite 3-by-3 complex Hermitian matrices. Assume each diagonal entry d_{l,i} is rational, and for the oriented edges e=12,23,31 there exist fixed complex z_e with q_e=|z_e|² positive rational and real rational coefficients c_{l,e} such that (X_l)_{ij}=c_{l,e} z_e for e=ij in that cyclic list; reverse entries are conjugates. A globally zero edge has c_{l,e}=0 and may use z_e=1. Then their ordinary CPSD Gram M=(Tr(X_l X_k)) is rational and has a symmetric rational PSD Gram factorization of width at most 48, independently of |L| and the arithmetic heights. Width 12 suffices in each of:
+(a) all X_l real symmetric;
+(b) Re(z12 z23 z31) irrational;
+(c) Re(z12 z23 z31) rational and |z12 z23 z31|²−Re(z12 z23 z31)² a sum of three rational squares (including zero).
+In particular the SAME rational factors work over every real field F containing Q. No approximation of any Gram entry occurs. This is a complete rational descendability theorem for the entire calibrated three-axis family, including arbitrary singular panels and arbitrary finite numbers of labels; not a proof for uncalibrated general real/complex CPSD rank3.
+
+Actual Gram-verifiable real anchor corollary: suppose M rational has a real PSD width3 factorization containing the three orthogonal unit axis projectors E11,E22,E33 (up to simultaneous orthogonal conjugation) and, for each physical edge that is nonzero in any panel, at least one observed factor supported on precisely those two coordinates with nonzero offdiagonal. Then the hypotheses hold. Indeed the anchor inner products recover all diagonal entries rationally; for the reference Y on edge e, Tr(Y²)−sum_i Y_ii²=2Y_ij² rational positive. For any X_l, Tr(X_lY)−sum_i X_l,ii Y_ii=2 X_l,ij Y_ij rational. Set z_e=Y_ij; c_l,e=(X_l,ij Y_ij)/z_e² rational. Complex version is identical when each edge's observed entries lie on a single real line in C, reference z_e nonzero. An arbitrary complex edge with two real directions or an uncalibrated real residual mixture is not included.
+
+Prior and novelty boundary: protected RT_RATIONAL_CPSD_WIDTH_FOUR_FIELD_OBSTRUCTION.md (#2168, confirmed merged), RT_RATIONAL_GRAM_LORENTZ_DESCENT.md (rank<=2), RT_RATIONAL_CPSD_UNBOUNDED_HOLONOMY.md, RT_CPSD_NO_FINITE_RATIONAL_GRAM.md, and native RationalCpsdQuadrilateralSelector supply calibrated transport, rational field obstruction and matrix normalization. The present theorem is the complementary genuine width-three affirmative sector, not relabelled width-four obstruction or a Gram-Lorentz argument. Search primary Prakash–Sikora–Varvitsiotis–Wei arXiv:1604.07199 on GL/PSD rank, rational matrix factorizations Dutour Sikiric–Schürmann–Vallentin arXiv:1701.03148, Fawzi–Gouveia–Robinson 2014 asymmetric PSD field-rank and rational CPSD/rank3 exact search found no matching calibrated complex triangle theorem; these are distinct from exactly embedding a prescribed rational CPSD Gram. Lagrange four-squares, rational parametrization of spheres, realification and Schur complement are classical credited tools. No independent published-open-problem first-solve claim or extra KPI.
+
+## 1. Rational matrix building blocks
+Use J=[[0,-1],[1,0]], X=[[0,1],[1,0]], Z=diag(1,-1), U=I_2. On R^4 take skew signed-permutation matrices
+G1=J⊗U, G2=Z⊗J, G3=X⊗J.
+On R^8 take
+G1=J⊗U⊗U, G2=Z⊗J⊗U, G3=Z⊗Z⊗J, G4=X⊗U⊗J.
+In each case G_j^T=−G_j, G_j²=−I, and G_jG_k+G_kG_j=0 for j≠k: direct tensor identities using pairwise anticommutativity of J,X,Z (in each specified pair an odd number of anticommuting tensor positions). Hence T(a,b)=aI+sum_j b_j G_j has T^T T=T T^T=(a²+sum b_j²)I; T+T^T=2aI. All entries rational if all scalar coordinates rational.
+
+Every q>0 rational is a sum of four rational squares: write q=p/s with positive integers p,s, express ps as four integer squares by Lagrange, divide each by s. Thus for m=4 or 8 every q can be realized by a rational T of norm-square q. For m=4 rational such T are dense among the family obtained by real coordinates (a,b1,b2,b3) on the sphere of radius sqrt(q): this sphere has a rational point, and the standard second-intersection stereographic parametrization from that point is defined over Q and has dense rational parameters, covering all points except at most the pole. More explicitly a line x0+t u from rational point x0 and rational u≠0 has second point x0−[2 x0·u/(u·u)]u rational; arbitrary real point x≠x0 has u=x−x0, and rational u approximate it, giving density. The pole itself already rational.
+
+For any edge, choose real m-by-m T_e with T_e^T T_e=T_e T_e^T=q_e I. Given such choices define a literal block matrix
+Y_l = [[d1 I, c12 T12, c31 T31^T],
+       [c12 T12^T, d2 I, c23 T23],
+       [c31 T31, c23 T23^T, d3 I]].
+It is symmetric and rational if all T_e rational. Without any PSD yet,
+Tr(Y_l Y_k)=m[sum_i d_l,i d_k,i + 2 sum_e q_e c_l,e c_k,e]=m Tr(X_l X_k).
+This uses actual block multiplication and each T_e^T T_e=q_e I, not phase approximation. If m=4, use Y_l/2. If m=8, use block diagonal Y_l/4⊕Y_l/4. These have exact unscaled target Gram and rational entries, with widths 12 and 48 respectively. It remains only to ensure simultaneous PSD.
+
+## 2. Forest supports never obstruct rational descent
+For a particular l, form graph of nonzero coefficients c_l,e on three vertices. If any coefficient vanishes this graph is a forest. Each nonzero T_e/sqrt(q_e) is an orthogonal matrix. Starting at a root of each component, choose real orthogonal gauges recursively along the unique tree paths so that each edge transport becomes sqrt(q_e)I under the block orthogonal congruence. There is no cycle consistency requirement. The resulting Y_l is the tensor product of I_m with the scalar symmetric matrix of diagonal d_l,i and edge values c_l,e sqrt(q_e), all other offdiagonal zero. This scalar matrix is also obtained from the original Hermitian X_l by diagonal complex unitary gauge along exactly those trees, since each z_e/sqrt(q_e) has unit norm. Negative c coefficients are not gauged away; they are retained identically in both matrices. Thus scalar PSD follows from original PSD and Y_l is PSD for EVERY choice of norm-correct T_e. All zero diagonals and singular forest panels included.
+
+## 3. Irrational real loop: exact arithmetic gives strictness
+Write L=z12 z23 z31, a=Re L, Q=q12 q23 q31=|L|². In cyclic orientation,
+det X_l = d1 d2 d3 − d1 c23²q23 − d2 c31²q31 − d3 c12²q12 + 2 c12 c23 c31 a.
+If a irrational and all c nonzero, this is a rational number plus nonzero rational multiple of a and is therefore not zero. Since X_l is PSD its determinant is strictly positive and X_l positive definite.
+
+Choose m=4 and real T_e^0=Re(z_e)I+Im(z_e)G1. These represent (the same) complex scalar via a unital real *-representation of C. The skew orthogonal complex structure G1 is orthogonally block-diagonalizable into two copies of the 2-by-2 J (choose a unit vector, its G1 image, and orthogonal invariant complement). Therefore the Y_l^0 are two copies (up to orthogonal basis ordering) of the usual realification of X_l. This is positive definite whenever X_l is. By continuity of the smallest eigenvalue, or the elementary finite positive margin min_{||v||=1} v^T Y_l^0 v>0, there is a common open neighborhood in all T_e for the finitely many all-edge positive definite panels. Pick rational T_e using the rational sphere density in §1, within that neighborhood and with norms still EXACTLY q_e. Forest panels stay PSD by §2. Every Gram entry is unchanged by §1 and width12 suffices, despite potential failure of PSD under a literal Galois conjugation.
+
+## 4. Rational real loop: exact singular branch
+Suppose a rational. Then R=Q−a²≥0 rational. If R is a sum of three rational squares (zero included), choose m=4 and rational K=aI+sum_{j=1}^3 b_j G_j with sum b_j²=R. Otherwise choose m=8 and express R as four rational squares by §1. In either case K^T K=K K^T=Q I and K+K^T=2aI.
+
+Choose any rational T12,T23 of norm-squares q12,q23, possible by §1; set T31=(T12 T23)^−1 K in rational matrices. This is well-defined since q_e>0; its norm-square in both orders is q31, and T12 T23 T31=K exactly. Now prove all original PSD panels lift, including full-edge rank-one and rank-two boundary. By §2 it suffices to check c all nonzero. Such a panel has all d_i>0: a zero diagonal of a PSD Hermitian matrix forces all entries of that row zero by its 2-by-2 principal minors. Schur complement of the first d1 I in Y_l has lower diagonal blocks alpha I and beta I where
+alpha=d2−c12² q12/d1, beta=d3−c31² q31/d1,
+and upper right block
+D=c23 T23−(c12 c31/d1) T12^T T31^T.
+Its product in either order is
+D D^T=D^T D = delta I,
+delta = c23²q23+(c12 c31/d1)²q12 q31−2 c23 c12 c31 a/d1.
+Indeed mixed terms for D D^T are T23 T31 T12 and transpose. The cyclic product equals T12^−1 K T12, whose symmetric part is 2aI because T12 is positive scalar times orthogonal; the transpose of that conjugate is the corresponding conjugate of K^T. For D^T D use T31 T12 T23 and transpose, similarly orthogonally conjugate to K. (One identity also implies the other since square D and scalar delta; if delta=0 then D=0.)
+
+Original scalar Hermitian Schur complement has same alpha,beta and offdiagonal c23 z23−(c12 c31/d1) conjugate(z12 z31). Its squared modulus is precisely delta. Original PSD therefore implies alpha,beta≥0 and alpha beta≥delta. The real block [[alpha I,D],[D^T,beta I]] is PSD: if alpha>0, its Schur complement is (beta−delta/alpha)I≥0; if alpha=0, inequalities force delta=0, hence D=0 and beta≥0. Thus Y_l PSD for arbitrary full-edge original PSD, no strictness or limiting argument. Forest panels handled uniformly. For real factors a real L, rational a implies R=0, so the m=4 construction always applies; irrational a was already handled. This proves the theorem.
+
+## 5. Why this is not general rank3, and the specific next obstacle
+With real unit axes but without pair-isolated reference factors, rational Gram gives a rational positive quadratic form on the THREE-DIMENSIONAL residual vector space of offdiagonals only after summing all three coordinates. It does not assert that coordinate lines or individual squares are defined over Q. E.g. real rank-one projectors formed from vectors (1,1,1) and (1,−1,sqrt(2)) have rational mutual Gram after normalization and rational diagonals against Eii, yet the edge-13 coordinates 1 and sqrt(2) are not Q-multiples. Their contributions cancel against edge23. Such cancellation can make a rank2 singular panel's determinant rational through several coupled irrational coefficients; neither the strictness argument of §3 nor a single norm-correct transport per edge suffices. Requiring pair-calibration where it does not exist would silently exclude genuine rank3 CPSD Gram matrices. This is the precise uncalibrated residual obstruction to extending the present theorem. Rank3 unrestricted remains open.
+
+## 6. Exact replay
+Companion jan02-rank3-calibrated-descent-replay.py executes symbolic original 3-by-3 PSD principal minors and literal rational lifted block PSD via exact rational LDL congruences (zero pivots explicitly test zero residual rows), Clifford identities, both norm orders, prescribed symmetric loop where relevant, and every ordinary original/rational lifted Gram entry. Four regimes: real odd squareclass (includes positive selector whose negative squareclass conjugate fails), real balanced rank-one panel (1,sqrt2,sqrt3), complex rational loop 1+i sqrt7 requiring the four-square construction, and complex irrational real-loop sqrt2+i. It checks 42 actual PSD panels and 242 original/lift Gram pairs with outputs 12/12/48/12. Exact input coefficients and square roots; no float-based certification. The replay is illustrative exact validation; arbitrary-label/general rational parameters were proved in §§1–4.
