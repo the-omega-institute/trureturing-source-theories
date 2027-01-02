@@ -1,0 +1,37 @@
+# Five-outcome algebraic 4-UM: exact feasibility of the direct degree-eight symmetrized trace relaxation
+
+## Result and boundary
+
+For n=5,k=4 the direct degree-eight tracial moment relaxation of the algebraic fourfold-unbiasedness relations in cyclic Fourier coordinates, including full independent S5 outcome averaging, setting permutations, reversal/conjugation, zero-charge, unitary moment bounds and all positive semidefinite word Grams through length four, has an explicit rational feasible point. Thus a contradiction using only these direct trace rows and positive sums of squares of polynomials of reduced word length at most four is impossible. This does **not** construct a physical quartet, does not prove degree-ten feasibility, does not constrain methods adding new operator identities from higher-degree consequences or rank-specific polynomial equations, and does not settle the rank-four n5 case. It is an exact negative certificate for one natural route, stronger than numerical failure of a low-degree solver.
+
+Prior and scope: Designolle–Farkas arXiv:2609.20728v1 §VI asks higher-order existence. Rupawalla 6 Nov 2026, *Four-outcome unbiased measurements: an arbitrary-rank algebraic obstruction and spectral rigidity*, §§2–6, uses a degree-twelve positive-square proof at n=4 with Fourier contrasts for F2² and iterative faithful null propagation. This prior inspires the method but does not address n=5; its degree-twelve obstruction is not transplanted here. Our point concerns C5 at n=5 in the direct moment system only. No public open-problem or first-solve KPI.
+
+## Exact relaxation
+
+Let ζ be a literal primitive fifth root of unity and U_{s,a}=Σ_x ζ^{ax} P_{s,x}. The PVM relations are U_{s,0}=I, U_{s,a}^*=U_{s,−a}, U_{s,a} U_{s,b}=U_{s,a+b}, with mod-5 indices, no cross-setting relations. Algebraic heredity gives, for m=1,2,3 distinct non-anchor settings t_j and nonzero Fourier axes a_j,
+ P_{s,x} Sym_m(U_{t_1,a_1},...,U_{t_m,a_m}) P_{s,x}=0.
+Fourier summing over x yields the zero polynomial
+ f_{s,q,M}=Σ_{a∈F5} U_{s,a} M U_{s,q−a}=0,
+where M is the literal permutation sum. Conversely inverse discrete Fourier transform gives these projected centered identities, and expansion of PVM projections plus heredity restores each original defining relation. Only trace consequences of pre-reduction degree≤8 are required for the present relaxation.
+
+As in Rupawalla §3, average a hypothetical trace over independent outcome permutations and setting permutations and entrywise conjugation. Translation of outcomes in one setting multiplies the word by its total character, hence every nonzero-charge word has zero moment. Because conjugation combined with outcome inversion preserves trace reality, adjoint reversal preserves moments on zero-charge words. Rotations and combining same-setting boundary factors are valid by trace cyclicity. Scale each setting's axes by any nonzero mod-5 scalar (an allowed outcome permutation); canonicalize the first encountered axis to one and the settings in order of first appearance, then minimize across rotations and adjoint reversals. The table gives a moment for every canonical zero-charge reduced trace word through degree eight; the charged Gram block reconstruction covers all these words, since a word of length at most eight splits into the adjoint of a word of length at most four times a word of length at most four. The table is not a restriction to a subset of physical outcomes or a single charge.
+
+For source rows, relabel anchor as setting0, other settings as 1..m and scale each nonzero axis to one. A nonzero anchor q may also be scaled to one. The only context words needing explicit checking have charge opposite the source; all others trace to zero automatically. Same-setting reductions of contexts are exact. The verifier exhaustively checks all reduced contexts of length≤8−m−2 in those two q cases, including contexts of length zero and the uncharged case. This gives 1,841 exact context checks.
+
+Although affine permutations of F5 are not all of S5, the certificate checks the remaining symmetry via the **full Reynolds average** on each setting's repeated Fourier factors. For each permutation π, the coefficient taking axis a to b is (1/5)Σ_y ζ^{aπ(y)−by}; b=0 vanishes for a≠0. Multiply coefficients for all occurrences of that setting, average over 120 permutations and keep only b tuples with total charge zero. The exact replay represents each coefficient in Q[ζ] using a five-term circular exponent count. After full averaging the four nonconstant coefficients are equal, so the result is the rational constant coefficient minus that common nonconstant coefficient by 1+ζ+...+ζ⁴=0. It checks 190 exact symmetry identities. Reynolds averaging is a projection onto invariants, so equality with one's average is equivalent to full invariance. The constraints remain valid through exact canonicalization.
+
+## Feasible table and positivity
+
+The attached 70 canonical moment values are rational of common denominator 1728; τ(1)=1 and each |τ(w)|≤1. A convenient exact affine free-coordinate choice is (13/108,19/144,1/9). The numerical method used to discover the candidate is not required by verification. The replay loads the explicit table and independently verifies every source and symmetry row.
+
+For polynomials of length at most four, translate outcome labels to decompose the Gram by character charge. Independent axis scaling and setting permutations reduce the 625 charge vectors to five types (support cardinality 0,1,2,3,4). Enumerate every reduced word of length≤4 with each representative charge. The full Gram entry is τ(w_i^*w_j), evaluated from the table. The block sizes are 193,85,74,60,24. All cross-charge entries vanish. Every word of unreduced length≤4 reduces to one of these words; thus all polynomial squared norms at this level are nonnegative iff these blocks are PSD.
+
+For exact PSD, multiply each Gram by 1728 and perform symmetric fraction-free Schur elimination. A positive diagonal pivot p with current previous positive pivot d gives next integer matrix entries (p M_ij−M_i0 M_0j)/d, a positive scalar multiple of the true Schur complement. Check the division exact, every diagonal nonnegative, and if no positive pivot remains, check the entire residual matrix zero. Pivoting preserves congruence/PSD. The observed ranks are 103,43,49,42,24, respectively, with all five complete blocks PSD. No tolerance, floating point eigensolver, interval or approximate certificate enters this conclusion.
+
+Therefore this direct truncation admits a positive tracial functional on all words checked, satisfying its defining trace rows. A positive linear combination of its allowed squared norms cannot be negative on every solution, since evaluating at this explicit point is nonnegative. A higher-order search or rank-four-specific structure must add genuinely stronger conditions. This is a precise obstruction to an overly low-degree proof strategy, not a physical realization.
+
+## Replay
+
+The standalone standard-library Python verifier degree8_exact_certificate.py and adjacent degree8_moment_table.json reproduce all checks without the numerical search, external dependencies or hidden files. Exact output:
+
+PASS 70 rational canonical moments; denominator 1728 ; 1841 defining-source contexts; 190 S5 Reynolds identities; full Gram sizes [193, 85, 74, 60, 24] ranks [103, 43, 49, 42, 24]
