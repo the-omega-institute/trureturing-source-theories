@@ -1,0 +1,43 @@
+# Fillastre–Izmestiev Problem 3.11: explicit infinite Lambert Coxeter family from 3D shape spaces
+
+Original Problem3.11 in Fillastre–Izmestiev, Shapes of polyhedra, mixed volumes, and hyperbolic geometry, arXiv:1310.1560 p.48, asks to describe known or construct new examples of hyperbolic Coxeter polyhedra appearing as H_K(Delta) or M_K(V). https://arxiv.org/pdf/1310.1560#page=48. It does not demand a complete classification. We give explicit actual three-dimensional normal fans and full-dimensional admissible K such that the shape polyhedron H_K is a compact Coxeter quadrilateral with angles (π/2,π/2,π/2,π/m) for every integer m≥3. Lambert quadrilaterals as abstract hyperbolic polyhedra are classical, NOT claimed new. The advance is the prescribed actual mixed-volume shape-space realization of an infinite unbounded Coxeter-angle family.
+
+Prior check/credit: original introduction credits Bavard–Ghys for polygonal (d=2) hyperbolic Coxeter orthoschemes. Original §3.2.4 already gives a special doubly-truncated tetrahedron cell with three right angles; their coefficient ratios c1=3c2, c3=3c1 and Fig.19 walls f1+f2 and f1−3f3 give fourth angle π/3: dual pairing 1/c1, both norms −2/c1, cosine1/2. We explicitly credit that m=3 abstract shape example (their entire M_K also right-angled hexagon). This new family has arbitrary m, particularly m≥4 not accounted for by that example, with actual d=3 simplicial fans and admissible full-dimensional K. We do not claim novel abstract Coxeter groups or an angle classification. Searches in trureturing/trureturing-source-theories PRs for “Lambert quadrilateral”, “Problem 3.11”, “Coxeter” “Fillastre”, “Coxeter” “mixed volume” found no matching work. Literature search for Fillastre–Izmestiev Lambert/mixed-volume Coxeter families found the original paper and adjacent work but no matching explicit variable-angle three-dimensional shape-space construction. Cannot establish categorical priority. This is an explicit realization result, not a first solution of the broad example-finding request.
+
+## 1. Actual normal fan and compact type cone
+
+Fix k>2 real and standard tetrahedron T(t)={X,Y,Z≥0,X+Y+Z≤t}, with vertices A=0,B=(t,0,0),C=(0,t,0),D=(0,0,t), t>0. Cut A by
+ X+(Y+Z)/k≥x,
+and cut B by
+ X+(1−1/k)(Y+Z)≤t−y.
+Each new outward raw normal lies strictly inside the corresponding original maximal normal cone: n_A=−(1,1/k,1/k) is positive combination of −e1,−e2,−e3; n_B=(1,1−1/k,1−1/k)=(1,1,1)+(−e2)/k+(−e3)/k. Thus these are two actual maximal-cone stellar subdivisions at different original vertices, with a fixed final simple fan Delta_k of six rays. Work modulo translations with original t scale, x,y the raw depths (positive rescalings of unit-normal depth). They give independent triangular support coordinates. Along original edges AB the first and second cuts consume x and y respectively (in coordinates of segment t). Along AC,AD first cut consumes kx; along BC,BD second consumes ky (fraction of full original t coordinate), and CD unaffected. Therefore both cuts are genuine disjoint corner tetrahedra with all old edges positive precisely when
+ x>0,y>0,kx<t,ky<t,x+y<t.
+This follows directly from the exact tangent-cone cut simplex property (intercepts strictly within incident edges ⇒ precisely whole corner simplex removed); the two corner pieces disjoint under shared edge budget. Necessity also follows from final actual signed edge identities as in accepted Problem3.7 vertex-cut theorem, since no old edges deleted. For k>2, x,y<t/k imply x+y<2t/k<t, hence the last budget redundant. Thus closed t=1 type polytope is exactly rectangle [0,1/k]², with four genuine facets. Points x,y at endpoints of budgets allowed by taking limits; entire support fan closure follows by convex approximation.
+
+## 2. Exact mixed volume q_K, first for segment then full-dimensional K
+
+Let fixed vector v=(1,−1,−1), segment S=[−v,v]. For any unit normal n, h_S(n)=|n·v|. For full-dimensional polytope P, q_S(P)=V(P,P,S)=(1/3)Σ h_S(n_F)area(F), equal to weighted sum of face areas. For triangle with two edge vectors u,w, contribution h_S(n)area = |v·(u×w)|/2, independent of normal orientation sign. For base T(t), coordinate faces and slanted face each have weighted area t²/2 (|v1|=|v2|=|v3|=|v1+v2+v3|=1). Thus q_S(T)=2t²/3.
+
+First cut corner simplex at A has edge vectors x e1,kx e2,kx e3. Its removed three triangles have total weighted area (k²+2k)x²/2. Its new cap has weighted area |k²−2k|x²/2=(k²−2k)x²/2 since k>2 (cross product of differences gives vector with components ±(k²,k,k), dot v gives ±(k²−2k)). Therefore its q_S decrement is [(k²+2k)−(k²−2k)]x²/6=(2/3)k x².
+
+Second cut at B has analogous intercept vectors y(A−B)/t, ky(C−B)/t, ky(D−B)/t. The linear map U with columns (−1,0,0), (−1,1,0), (−1,0,1) has determinant−1 and Uv=v (equivalently v's coordinates in that edge basis are again (1,−1,−1)). Weighted triangle area |v·(Uu×Uw)|/2 = |det U| |U^{-1}v·(u×w)|/2 = |v·(u×w)|/2. Hence second cut decrement exactly (2/3)k y². The two corner cuts independent in strict chamber, and mixed area polynomial extends continuously to closure. Thus
+ q_S(t,x,y)=(2/3)(t²−k x²−k y²).
+This has required Lorentz signature (+,−,−).
+
+To obtain an actual full-dimensional K without perturbing any coefficient, use six unit normal rays n_i of final fan (original four and the two cut rays). All h_S(n_i)>0: original raw dot values with v are ±1; new raw dot values are −1+2/k≠0. Define δ=(1/2)min_i |n_i·v|>0 and
+ K_k = conv(S ∪ δ B)
+where B is Euclidean closed unit ball. This convex body contains ball of positive radius and hence has full dimension. On every actual unit ray n_i, h_{K_k}(n_i)=max(|n_i·v|,δ)=|n_i·v| exactly. Every strict-shape polytope with the fixed fan only uses those six normals. Weighted area formula therefore gives exactly q_{K_k}=q_S throughout that cone and hence on its whole span (polynomial identity on nonempty open set). No approximate enlargement, no numerical tuning. K_k is admissible by obtained signature, not by assuming arbitrary body gives signature.
+
+## 3. Exact Coxeter metric and infinite family
+
+Ignore positive scalar 2/3 for angle calculations; use Q=diag(1,−k,−k). Projective rectangle t=1 lies strictly inside timelike sheet because min q (before scalar) at corner x=y=1/k equals 1−2/k>0. Hence actual H_{K_k}(Delta_k) is a compact quadrilateral. Its inward covectors are Lx=x, Ly=y, Ux=t/k−x, Uy=t/k−y. Lorentz dual pairing D(f,g)=f^TQ^{-1}g. At adjacent facet pairs defining three corners, D(Lx,Ly)=D(Ux,Ly)=D(Lx,Uy)=0, so right angles. At fourth corner Ux,Uy,
+ D(Ux,Uy)=1/k²,
+ D(Ux,Ux)=D(Uy,Uy)=1/k²−1/k=−(k−1)/k².
+Interior angle cosine is dual inner product divided by square root of negative squared norms (hyperbolic inward tangent normals are negatives of Lorentz duals). Thus cos θ=1/(k−1), acute. Since k>2, all four vertices finite.
+
+For each integer m≥3, let k_m=1+sec(π/m)>2 because 0<cos(π/m)<1. Then cos θ=cos(π/m) and both angles lie in (0,π/2), so exactly θ=π/m. All four dihedral angles integral submultiples of π; therefore by standard Coxeter polytope condition this is a compact hyperbolic Coxeter polygon (reflection chamber). Different m yield different acute angles and hence pairwise nonisometric. Hyperbolic area from Gauss–Bonnet is π−(3π/2+π/m)+π = π/2−π/m>0, consistent with compactness. Here m=3 overlaps the abstract known original quadrilateral; m≥4 yields infinitely many additional angles realized in the same actual 3D shape-space architecture. The fans vary with k, and K_k full-dimensional chosen explicitly; a single fixed segment S would already give all m if lower-dimensional K permitted, but the full-dimensional construction removes that caveat. No claim all Coxeter polytopes occur or that Lambert geometry itself is novel.
+
+## Scope
+This is an explicit infinite full-dimensional-admissible-K realization in original H_K(Delta) class, satisfying the original Problem3.11 request for examples (not an exhaustive classification). Priority qualification above is mandatory for external reporting. The global proof is written; it is not a complete Lean formalization.
+
+Exact companion replay `experiments/cfmp-fillastre-coxeter-lambert/replay.py`, 1937B SHA256 7c96966c94c40d47d3fc27df254ae2c78659dd4de9cba0a1af61e93a50a617cd, actual SymPy EXIT0. Checks arbitrary symbolic k=2+u,u>0 (no sample interpolation), exact weighted triangle decrement both corners, det(U)=−1,Uv=v, nonzero actual support dot signs, dual pairing and exact cosine substitution k=1+1/c, plus rational rectangle control. Independent proof audit PASS and untouched exact replay passed; a separate exact replay also passed.
